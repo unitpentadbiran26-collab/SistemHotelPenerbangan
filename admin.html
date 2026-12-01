@@ -210,7 +210,8 @@
     .filters select,.filters input{flex:1;min-width:120px;}
     .hide-m{display:none;}
   }
-  </style>
+    .rows span{white-space:pre-line;}
+</style>
 </head>
 <body>
 
@@ -470,7 +471,7 @@
     }
     function fmtRM(n) { return n === '' || n == null || isNaN(Number(n)) ? '' : 'RM' + Number(n).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
     function butiranPermohonan(b) {
-      var asas = [['Skim / gred', skimGred(b)], ['Tujuan / program', b.tujuan], ['Bilangan orang', b.bilOrang ? b.bilOrang + ' orang (tidak termasuk PKA)' : ''],
+      var asas = [['Skim / gred', skimGred(b)], ['Tujuan / program', b.tujuan], ['Bilangan orang', b.bilOrang ? b.bilOrang + ' orang (tidak termasuk PKA)' : ''], ['Peserta lain', b.pesertaLain],
         ['Peruntukan', teksPeruntukan(b)]];
       if (b.jenis === 'Hotel') return asas.concat([
         ['Daerah / destinasi', b.daerah], ['Nama hotel', b.namaHotel],
@@ -802,7 +803,7 @@
       var t = b.tempahan, k = 'tp-' + escapeHtml(b.id);
       return '<div class="card pending-card" data-id="' + escapeHtml(b.id) + '">' + kepala(b) + rantaian(b) +
         rowsHtml([['Hotel dipohon', b.namaHotel + ', ' + b.daerah], ['Tarikh', b.tarikhMasuk + '  →  ' + b.tarikhKeluar],
-          ['Tempoh', tempoh(b.bilMalam)], ['Bilangan orang', b.bilOrang ? b.bilOrang + ' orang (tidak termasuk PKA)' : ''],
+          ['Tempoh', tempoh(b.bilMalam)], ['Bilangan orang', b.bilOrang ? b.bilOrang + ' orang (tidak termasuk PKA)' : ''], ['Peserta lain', b.pesertaLain],
           ['Kelayakan sewa hotel', b.hadKelayakan], ['Skim / gred', skimGred(b)], ['Peruntukan', teksPeruntukan(b)], ['Tujuan / program', b.tujuan]]) + lampiranHtml(b) +
         (b.disunting ? '<div class="lamp">&#9998; Pernah disunting oleh admin.</div>' : '') +
         (t.status === 'Ditempah' ? '<div class="kel ok">Ditempah pada ' + escapeHtml(t.tarikh) + '. Ubah di bawah jika perlu; pemohon akan dimaklumkan semula.</div>' : '') +
@@ -825,7 +826,7 @@
           ['Pergi', b.tarikhPergi + ', bertolak ' + b.masaPergi + (b.noPergi ? ' (' + b.noPergi + ')' : '')],
           ['Balik', b.tarikhBalik + ', bertolak ' + b.masaBalik + (b.noBalik ? ' (' + b.noBalik + ')' : '')],
           ['Syarikat dipohon', b.syarikat], ['Kelas', b.kelas + (b.layakBisnes ? ' (VU7 / Gred 14)' : '')],
-          ['Bilangan orang', b.bilOrang ? b.bilOrang + ' orang (tidak termasuk PKA)' : ''],
+          ['Bilangan orang', b.bilOrang ? b.bilOrang + ' orang (tidak termasuk PKA)' : ''], ['Peserta lain', b.pesertaLain],
           ['Skim / gred', skimGred(b)], ['Peruntukan', teksPeruntukan(b)], ['Tujuan / program', b.tujuan]]) + lampiranHtml(b) +
         (b.disunting ? '<div class="lamp" style="white-space:pre-line;">&#9998; ' + escapeHtml(b.disunting) + '</div>' : '') +
         (t.status === 'Ditempah' ? '<div class="kel ok">Ditempah pada ' + escapeHtml(t.tarikh) + '. Ubah di bawah jika perlu; pemohon akan dimaklumkan semula.</div>' : '') +
