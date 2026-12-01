@@ -79,7 +79,8 @@
   .card{box-shadow:0 1px 2px rgba(16,40,40,.05),0 8px 24px rgba(16,40,40,.07);}
   .foot{text-align:center;font-size:11px;color:var(--ink-dim);margin-top:18px;}
   @media(max-width:520px){ .rows{grid-template-columns:110px 1fr;font-size:12.5px;} .actions{flex-direction:column;} }
-  </style>
+    .rows span{white-space:pre-line;}
+</style>
 </head>
 <body>
   <div class="wrap">
@@ -190,10 +191,10 @@
       var peruntukan = [['Peruntukan', b.peruntukan], ['Project Code', b.projectCode], ['Vot Head', b.votHead], ['Baki peruntukan', fmtRM(b.bakiPeruntukan)]];
       var butiran = hotel
         ? '<div class="sec">Penginapan</div>' + rows([
-            ['Tujuan / program', b.tujuan], ['Bilangan orang', b.bilOrang ? b.bilOrang + ' orang (tidak termasuk PKA)' : ''], ['Daerah / destinasi', b.daerah], ['Nama hotel', b.namaHotel],
+            ['Tujuan / program', b.tujuan], ['Bilangan orang', b.bilOrang ? b.bilOrang + ' orang (tidak termasuk PKA)' : ''], ['Peserta lain', b.pesertaLain], ['Daerah / destinasi', b.daerah], ['Nama hotel', b.namaHotel],
             ['Tarikh masuk', b.tarikhMasuk], ['Tarikh keluar', b.tarikhKeluar], ['Tempoh', tempoh]])
         : '<div class="sec">Penerbangan</div>' + rows([
-            ['Tujuan / program', b.tujuan], ['Bilangan orang', b.bilOrang ? b.bilOrang + ' orang (tidak termasuk PKA)' : ''],
+            ['Tujuan / program', b.tujuan], ['Bilangan orang', b.bilOrang ? b.bilOrang + ' orang (tidak termasuk PKA)' : ''], ['Peserta lain', b.pesertaLain],
             ['Dari \u2192 destinasi', b.dari + ' \u2192 ' + b.destinasi],
             ['Pergi', b.tarikhPergi + ', bertolak ' + b.masaPergi + (b.noPergi ? ' (' + b.noPergi + ')' : '')],
             ['Balik', b.tarikhBalik + ', bertolak ' + b.masaBalik + (b.noBalik ? ' (' + b.noBalik + ')' : '')],
