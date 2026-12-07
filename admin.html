@@ -287,7 +287,7 @@
       <main class="main-content">
         <!-- MENUNGGU -->
         <div id="page-pending">
-          <div class="page-header"><h2>Menunggu Kelulusan</h2><p>Hotel dan penerbangan melalui 4 peringkat. Anda (Pegawai Tadbir) meluluskan di peringkat 2: semak skim / gred, kemudian lulus atau tolak.</p></div>
+          <div class="page-header"><h2>Menunggu Kelulusan</h2><p>Hotel dan penerbangan melalui 4 peringkat. Anda (Pegawai Pentadbir) meluluskan di peringkat 2: semak skim / gred, kemudian lulus atau tolak.</p></div>
           <div class="tabs" id="pendingTabs">
             <button class="tab active" data-jenis="">Semua</button>
             <button class="tab" data-jenis="Hotel">Hotel</button>
@@ -378,7 +378,7 @@
           <div class="note" style="margin-top:14px;">
             <b style="color:var(--ink);">Aliran kelulusan hotel &amp; penerbangan</b><br>
             1. Pengurus Besar (tempoh lebih 3 hari) atau Penolong Pengurus Besar bahagian pemohon (3 hari ke bawah). Jika bercuti, pemangku: PB &rarr; TPB &rarr; PPB (Khidmat Pengurusan).<br>
-            2. Pegawai Tadbir (Unit Pentadbiran), di Panel Admin ini<br>
+            2. Pegawai Pentadbir (Khidmat Pengurusan), di Panel Admin ini<br>
             3. Ketua Akauntan (semak bajet)<br>
             4. Penolong Pengurus Besar (Khidmat Pengurusan)<br>
             Pelulus 1, 3 dan 4 menerima emel dengan pautan untuk lulus atau tolak. Pelulus tidak boleh meluluskan permohonan sendiri: permohonan PB ke TPB, pelulus lain ke PB.
@@ -811,7 +811,7 @@
         medan(k + '-hotel', 'Hotel ditempah', t.hotel || b.namaHotel, 'type="text" list="dlHotel"') +
         '<div class="field-row">' + medan(k + '-alamat', 'Alamat / no. telefon hotel <span>(pilihan)</span>', t.alamat || alamatHotel(t.hotel || b.namaHotel), 'type="text"') +
         medan(k + '-no', 'No. pengesahan <span>(pilihan)</span>', t.noPengesahan, 'type="text"') + '</div>' +
-        '<div class="field-row">' + medan(k + '-kadar', 'Kadar semalam (RM) <span>(pilihan)</span>', t.kadar, 'type="number" min="0" step="0.01" inputmode="decimal"') +
+        '<div class="field-row">' + medan(k + '-kadar', 'Kadar 1 malam (RM) <span>(pilihan)</span>', t.kadar, 'type="number" min="0" step="0.01" inputmode="decimal"') +
         medan(k + '-bilik', 'Jenis bilik <span>(pilihan)</span>', t.jenisBilik, 'type="text"') + '</div>' +
         medan(k + '-catatan', 'Catatan kepada pemohon <span>(pilihan)</span>', t.catatan, 'type="text" placeholder="Contoh: Daftar masuk selepas 2 petang"') +
         '<div class="pending-actions"><button class="btn btn-primary btn-sm b-simpan">' + (t.status === 'Ditempah' ? 'Kemas Kini &amp; Maklum Pemohon' : 'Simpan Tempahan &amp; Maklum Pemohon') + '</button>' +
@@ -1036,7 +1036,7 @@
             var cuti = (!r.cutiMula || r.cutiLepas) ? '<span style="color:var(--ink-dim);">Bertugas</span>'
               : (r.sedangCuti ? '<span class="badge badge-Ditolak">Sedang cuti</span>' : '<span class="badge badge-Menunggu">Cuti akan datang</span>') +
                 '<br><span style="font-size:11.5px;color:var(--ink-dim);">' + escapeHtml(r.cutiMula) + ' &rarr; ' + escapeHtml(r.cutiTamat) + '<br>Pemangku: ' + escapeHtml(r.pemangkuJawatan || '-') + '</span>';
-            return '<tr><td><b>' + escapeHtml(r.jawatan) + '</b><br><span style="font-size:11px;color:var(--ink-dim);">' + escapeHtml(r.kod) + (r.skimGred ? ' &middot; ' + escapeHtml(r.skimGred) : '') + '</span></td>' +
+            return '<tr><td><b>' + escapeHtml(r.jawatan) + '</b><br><span style="font-size:11px;color:var(--ink-dim);">' + escapeHtml(r.kod === 'PT' ? 'PPt' : r.kod) + (r.skimGred ? ' &middot; ' + escapeHtml(r.skimGred) : '') + '</span></td>' +
               '<td>' + (escapeHtml(r.nama) || '<span style="color:var(--ink-dim);">-</span>') + '</td>' +
               '<td>' + (r.emel ? escapeHtml(r.emel) : '<span style="color:var(--coral);">Belum diisi</span>') + '</td>' +
               '<td style="min-width:150px;">' + cuti + '</td>' +
@@ -1085,7 +1085,7 @@
     async function loadKelayakan() {
       try {
         var rows = await api('getJadualKelayakan');
-        $('kelayakanWrap').innerHTML = '<table class="tbl"><thead><tr><th>Skim</th><th>Gred / Akademik</th><th>Sewa Hotel Semalam</th><th>Jenis Bilik</th><th>Elaun Lojing</th></tr></thead><tbody>' +
+        $('kelayakanWrap').innerHTML = '<table class="tbl"><thead><tr><th>Skim</th><th>Gred / Akademik</th><th>Sewa Hotel 1 Malam</th><th>Jenis Bilik</th><th>Elaun Lojing</th></tr></thead><tbody>' +
           rows.map(function (r) {
             return '<tr><td>' + escapeHtml(r.skim) + '</td><td>' + escapeHtml(r.skim === 'PSH' ? r.akademik : r.label) + '</td>' +
               '<td>' + (r.had === null ? 'Sebenar' : rm(r.had)) + '</td><td>' + escapeHtml(r.jenisBilik || '-') + '</td><td>' + (r.lojing !== null ? rm(r.lojing) : '-') + '</td></tr>';
