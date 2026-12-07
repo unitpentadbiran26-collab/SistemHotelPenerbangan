@@ -276,11 +276,11 @@
         </div>
         <div class="steps">
           <div class="step"><b>1 &middot; Mohon</b>Isi borang hotel atau penerbangan dan hantar.</div>
-          <div class="step"><b>2 &middot; Kelulusan</b>Hotel &amp; penerbangan: PPB / Pengurus Besar &rarr; Pegawai Tadbir &rarr; Ketua Akauntan &rarr; PPB (Khidmat Pengurusan), kemudian Unit Pentadbiran membuat tempahan hotel / tiket.</div>
+          <div class="step"><b>2 &middot; Kelulusan</b>Hotel &amp; penerbangan: PPB / Pengurus Besar &rarr; Pegawai Pentadbir &rarr; Ketua Akauntan &rarr; PPB (Khidmat Pengurusan), kemudian Unit Pentadbiran membuat tempahan hotel / tiket.</div>
           <div class="step"><b>3 &middot; Keputusan</b>Emel dihantar sama ada diluluskan atau ditolak. Semak peringkat terkini di Semak Status.</div>
         </div>
         <div class="card" style="overflow:hidden;">
-          <div class="card-head"><h3>Kelayakan Sewa Hotel Ikut Gred</h3><p>Had sewa hotel semalam dan elaun lojing. "Sebenar" = kos sebenar mengikut jenis bilik.</p></div>
+          <div class="card-head"><h3>Kelayakan Sewa Hotel Ikut Gred</h3><p>Had sewa hotel 1 malam dan elaun lojing. "Sebenar" = kos sebenar mengikut jenis bilik.</p></div>
           <div style="overflow-x:auto;" id="kelayakanWrap"><div class="empty-state" style="border:none;">Memuatkan...</div></div>
         </div>
       </div>
@@ -673,7 +673,7 @@
         if (beza < x[3] || !bah) { el.style.display = 'none'; return; }
         var p1 = (beza + 1) > HAD_HARI_PENGURUS_BESAR ? 'Pengurus Besar' : (PPB_BAHAGIAN[bah] || 'Pengurus Besar');
         el.style.display = 'block';
-        el.innerHTML = 'Aliran kelulusan: <b>' + escapeHtml(p1) + '</b> &rarr; Pegawai Tadbir &rarr; Ketua Akauntan &rarr; PPB (Khidmat Pengurusan)';
+        el.innerHTML = 'Aliran kelulusan: <b>' + escapeHtml(p1) + '</b> &rarr; Pegawai Pentadbir &rarr; Ketua Akauntan &rarr; PPB (Khidmat Pengurusan)';
       });
     }
     ['h_bahagian', 'p_bahagian', 'p_tarikhPergi', 'p_tarikhBalik'].forEach(function (id) { $(id).addEventListener('change', paparAliran); });
@@ -1020,7 +1020,7 @@
             else if (t.status) rows.push(['Tiket penerbangan', 'Sedang ditempah oleh Unit Pentadbiran']);
           } else if (t.status === 'Ditempah') {
             rows.push(['Hotel ditempah', t.hotel], ['No. pengesahan', t.noPengesahan], ['Jenis bilik', t.jenisBilik],
-              ['Kadar semalam', t.kadar !== '' && t.kadar != null ? 'RM' + Number(t.kadar).toFixed(2) : ''], ['Catatan tempahan', t.catatan]);
+              ['Kadar 1 malam', t.kadar !== '' && t.kadar != null ? 'RM' + Number(t.kadar).toFixed(2) : ''], ['Catatan tempahan', t.catatan]);
           } else if (t.status) {
             rows.push(['Tempahan hotel', 'Sedang ditempah oleh Unit Pentadbiran']);
           }
