@@ -128,7 +128,7 @@
         ] : [['Status', 'Belum ditempah']]) : '') +
         (hotel && b.tempahan && b.tempahan.status ? '<h2>E. Tempahan Hotel (Unit Pentadbiran)</h2>' + jadual(b.tempahan.status === 'Ditempah' ? [
           ['Hotel ditempah', b.tempahan.hotel], ['Alamat / no. telefon', b.tempahan.alamat], ['No. pengesahan', b.tempahan.noPengesahan],
-          ['Jenis bilik', b.tempahan.jenisBilik], ['Kadar semalam', b.tempahan.kadar !== '' && b.tempahan.kadar != null ? 'RM' + Number(b.tempahan.kadar).toFixed(2) : ''],
+          ['Jenis bilik', b.tempahan.jenisBilik], ['Kadar 1 malam', b.tempahan.kadar !== '' && b.tempahan.kadar != null ? 'RM' + Number(b.tempahan.kadar).toFixed(2) : ''],
           ['Catatan', b.tempahan.catatan], ['Tarikh direkod', b.tempahan.tarikh]
         ] : [['Status', 'Belum ditempah']]) : '') +
         '<div class="sign"><div>Tandatangan Pemohon</div><div>Disahkan oleh (Nama, Jawatan &amp; Cop)</div></div>' +
