@@ -1,1070 +1,482 @@
 <!DOCTYPE html>
 <html lang="ms">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <meta http-equiv="Pragma" content="no-cache">
-  <title>SPPP · Penempahan Penginapan &amp; Penerbangan</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B4F5C">
+<title>Mall Stok</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
   :root{
-    --navy:#F5F3EE; --navy-2:#FFFFFF; --navy-3:#EDF3F2;
-    --paper:#FFFFFF; --paper-2:#F1F5F4; --mist:#DCE4E2; --mist-2:#F8FAF9;
-    --gold:#0F6E6A; --gold-dark:#0B5652; --gold-light:#0B5652;
-    --ink:#18282B; --ink-dim:#5A686B; --ok:#17803D; --coral:#B42318;
-    --radius:10px; --sidebar-w:220px; --topbar-h:58px;
-    --shadow:0 2px 8px rgba(16,40,40,.07),0 8px 24px rgba(16,40,40,.07);
+    --teal:#0B4F5C; --teal-soft:#E0F2F1; --oren:#C2410C; --oren-terang:#F97316;
+    --krim:#FFF8F1; --teks:#1C1917; --kelabu:#57534E; --garis:#E7E5E4; --garis2:#D6D3D1;
+    --hijau-bg:#DCFCE7; --hijau:#166534; --kuning-bg:#FEF3C7; --kuning:#92400E; --habis-bg:#E7E5E4; --habis:#44403C;
   }
-  *{box-sizing:border-box;margin:0;padding:0;}
-  html,body{height:100%;}
-  body{background:var(--navy);color:var(--ink);font-family:'Plus Jakarta Sans',-apple-system,Segoe UI,sans-serif;font-size:14px;-webkit-font-smoothing:antialiased;}
-  h1,h2,h3{font-family:'Plus Jakarta Sans',-apple-system,Segoe UI,sans-serif;letter-spacing:-.01em;color:var(--ink);}
-  a{color:var(--gold);text-decoration:none;}
-  .topbar{position:fixed;top:0;left:0;right:0;height:var(--topbar-h);background:var(--navy-2);border-bottom:1px solid var(--mist);display:flex;align-items:center;padding:0 24px;gap:16px;z-index:100;box-shadow:0 2px 12px rgba(16,40,40,.07);}
-  .topbar-brand{display:flex;align-items:center;gap:10px;width:var(--sidebar-w);flex-shrink:0;}
-  .brand-mark{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden;}
-  .brand-name{font-family:'Plus Jakarta Sans',-apple-system,Segoe UI,sans-serif;font-weight:700;font-size:14px;color:var(--ink);line-height:1.2;}
-  .brand-sub{font-size:10px;color:var(--gold);letter-spacing:.05em;text-transform:uppercase;}
-  .topbar-nav{display:flex;align-items:center;gap:4px;flex:1;}
-  .topbar-nav a{padding:7px 14px;border-radius:7px;font-size:13.5px;font-weight:500;color:var(--ink-dim);transition:all .15s;}
-  .topbar-nav a:hover{background:var(--mist);color:var(--ink);}
-  .topbar-nav a.active{background:rgba(15,110,106,0.12);color:var(--gold);font-weight:600;}
-  .topbar-right{display:flex;align-items:center;gap:10px;margin-left:auto;}
-  .btn-admin{background:var(--gold);color:var(--navy);border:none;padding:7px 16px;border-radius:7px;font-size:13px;font-weight:700;cursor:pointer;transition:all .15s;font-family:inherit;display:inline-block;}
-  .btn-admin:hover{box-shadow:0 4px 12px rgba(15,110,106,0.4);}
-  .app-layout{display:flex;margin-top:var(--topbar-h);min-height:calc(100vh - var(--topbar-h));}
-  .sidebar{width:var(--sidebar-w);flex-shrink:0;background:var(--navy-2);border-right:1px solid var(--mist);padding:24px 12px;position:fixed;top:var(--topbar-h);bottom:0;overflow-y:auto;}
-  .sidebar-section{margin-bottom:24px;}
-  .sidebar-label{font-size:10.5px;font-weight:700;color:var(--gold);letter-spacing:.1em;text-transform:uppercase;padding:0 10px;margin-bottom:6px;}
-  .sidebar-item{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:8px;font-size:13.5px;font-weight:500;color:var(--ink-dim);cursor:pointer;transition:all .15s;margin-bottom:2px;border:none;background:none;width:100%;text-align:left;font-family:inherit;}
-  .sidebar-item:hover{background:var(--mist);color:var(--ink);}
-  .sidebar-item.active{background:rgba(15,110,106,0.12);color:var(--gold);font-weight:600;border-left:3px solid var(--gold);padding-left:9px;}
-  .sidebar-item svg{flex-shrink:0;opacity:.7;}
-  .sidebar-item.active svg{opacity:1;}
-  .sidebar-note{font-size:12px;color:var(--ink-dim);padding:0 10px;line-height:1.5;}
-  .count{margin-left:auto;background:var(--gold);color:var(--navy);font-size:10px;font-weight:700;padding:1px 7px;border-radius:100px;}
-  .count:empty{display:none;}
-  .main-content{margin-left:var(--sidebar-w);flex:1;padding:28px 28px 60px;min-width:0;}
-  .page-header{margin-bottom:24px;}
-  .page-header h2{font-size:22px;font-weight:700;}
-  .page-header p{font-size:13px;color:var(--ink-dim);margin-top:4px;}
-  .card{background:var(--paper);border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--mist);}
-  .btn{border:1px solid var(--mist);background:var(--paper-2);color:var(--ink);padding:9px 18px;border-radius:8px;font-size:13.5px;font-weight:600;cursor:pointer;transition:all .15s;font-family:inherit;display:inline-block;text-align:center;}
-  .btn:hover{border-color:var(--gold);color:var(--gold);}
-  .btn:active{transform:translateY(1px);}
-  .btn-primary{background:var(--gold);border-color:var(--gold-dark);color:var(--navy);font-weight:700;}
-  .btn-primary:hover{box-shadow:0 4px 14px rgba(15,110,106,0.4);color:var(--navy);}
-  .btn-ghost{background:transparent;border-color:transparent;color:var(--gold);}
-  .btn-ghost:hover{background:rgba(15,110,106,0.08);border-color:transparent;color:var(--gold);}
-  .btn-danger{background:transparent;border-color:var(--coral);color:var(--coral);}
-  .btn-danger:hover{background:var(--coral);color:#fff;}
-  .btn:disabled{opacity:.35;cursor:not-allowed;}
-  .btn-sm{padding:6px 12px;font-size:12.5px;border-radius:7px;}
-  .field{margin-bottom:14px;}
-  .field label{display:block;font-size:11px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.07em;margin-bottom:6px;}
-  .field label span{text-transform:none;font-weight:400;color:var(--ink-dim);letter-spacing:0;}
-  .field input,.field select,.field textarea{width:100%;border:1px solid var(--mist);border-radius:8px;padding:10px 12px;font-size:14px;font-family:inherit;color:var(--ink);background:var(--mist-2);transition:border-color .15s,box-shadow .15s;}
-  .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(15,110,106,0.12);}
-  .field textarea{resize:vertical;min-height:70px;}
-  .field select:disabled,.sel:disabled{opacity:.4;cursor:not-allowed;}
-  .field select option{background:var(--paper-2);}
-  .field-row{display:flex;gap:10px;}
-  .field-row .field{flex:1;min-width:0;}
-  .form-card{max-width:620px;padding:28px 30px;}
-  .form-section{font-size:12px;font-weight:700;color:var(--ink);margin:6px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--mist);}
-  .form-error{background:rgba(180,35,24,0.1);color:var(--coral);border:1px solid rgba(180,35,24,0.3);border-radius:8px;padding:10px 14px;font-size:13px;margin-bottom:14px;display:none;}
-  .form-error.show{display:block;}
-  .note{background:var(--mist-2);border:1px solid var(--mist);border-radius:8px;padding:10px 14px;margin-bottom:16px;font-size:12.5px;color:var(--ink-dim);}
-  .badge{display:inline-flex;align-items:center;font-size:11px;font-weight:700;letter-spacing:.04em;padding:3px 10px;border-radius:100px;text-transform:uppercase;white-space:nowrap;}
-  .badge-Menunggu{background:rgba(15,110,106,0.15);color:var(--gold);border:1px solid rgba(15,110,106,0.3);}
-  .badge-Diluluskan{background:rgba(23,128,61,0.15);color:var(--ok);border:1px solid rgba(23,128,61,0.3);}
-  .badge-Ditolak{background:rgba(180,35,24,0.15);color:var(--coral);border:1px solid rgba(180,35,24,0.3);}
-  .badge-Dibatalkan{background:rgba(90,104,107,0.15);color:var(--ink-dim);border:1px solid rgba(90,104,107,0.3);}
-  .badge-jenis{background:var(--mist-2);color:var(--ink-dim);border:1px solid var(--mist);}
-  .rows{display:grid;grid-template-columns:150px 1fr;gap:5px 12px;font-size:12.5px;margin-top:12px;background:var(--mist-2);padding:10px 12px;border-radius:8px;border:1px solid var(--mist);}
-  .rows b{color:var(--ink-dim);font-weight:600;}
-  .rows span{color:var(--ink);word-break:break-word;}
-  table.tbl{width:100%;border-collapse:collapse;font-size:13px;}
-  table.tbl th{text-align:left;font-size:10.5px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.06em;padding:10px 12px;border-bottom:1px solid var(--mist);background:var(--paper-2);}
-  table.tbl td{padding:9px 12px;border-bottom:1px solid var(--mist);color:var(--ink);vertical-align:top;}
-  table.tbl tr:last-child td{border-bottom:none;}
-  .empty-state{text-align:center;color:var(--ink-dim);padding:40px 20px;border:1px dashed var(--mist);border-radius:var(--radius);font-size:13.5px;}
-  .modal-overlay{position:fixed;inset:0;background:rgba(16,40,40,.45);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;z-index:200;padding:20px;}
-  .modal-overlay.open{display:flex;}
-  .modal{background:var(--paper);border-radius:14px;max-width:420px;width:100%;box-shadow:0 32px 80px rgba(16,40,40,.2);border:1px solid var(--mist);}
-  .modal-head{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid var(--mist);background:var(--paper-2);border-radius:14px 14px 0 0;}
-  .modal-head h2{font-size:16px;color:var(--gold);}
-  .modal-close{cursor:pointer;color:var(--ink-dim);font-size:22px;background:none;border:none;}
-  .modal-close:hover{color:var(--coral);}
-  .modal-body{padding:22px 24px 26px;}
-  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(10px);background:var(--paper-2);color:var(--ink);padding:12px 22px;border-radius:10px;font-size:13.5px;box-shadow:0 8px 32px rgba(16,40,40,.12);border:1px solid var(--mist);opacity:0;transition:opacity .25s ease,transform .25s ease;pointer-events:none;z-index:300;max-width:90vw;}
-  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
-  .toast.error{background:#FEF3F2;border-color:var(--coral);color:var(--coral);}
-  .hamburger-btn{display:none;background:none;border:none;color:var(--ink);padding:6px;cursor:pointer;border-radius:7px;align-items:center;justify-content:center;}
-  .hamburger-btn:hover{background:var(--mist);}
-  .sidebar-backdrop{display:none;position:fixed;inset:0;background:rgba(16,40,40,.35);z-index:149;}
-  .sidebar-backdrop.open{display:block;}
-  svg{color:inherit;}
-  @media(max-width:768px){
-    :root{--topbar-h:48px;}
-    .hamburger-btn{display:flex;}
-    .sidebar{display:flex;flex-direction:column;transform:translateX(-100%);transition:transform .22s ease;z-index:150;box-shadow:0 0 30px rgba(16,40,40,.12);width:250px;}
-    .sidebar.open{transform:translateX(0);}
-    .topbar-nav{display:none;}
-    .topbar{padding:0 8px 0 4px;gap:6px;}
-    .topbar-brand{width:auto;}
-    .brand-mark{width:28px;height:28px;}
-    .brand-name{font-size:12px;}
-    .brand-sub{font-size:8.5px;}
-    .btn-admin{padding:5px 10px;font-size:11px;}
-    .main-content{margin-left:0;padding:14px 14px 40px;}
-    .page-header{margin-bottom:14px;}
-    .page-header h2{font-size:17px;}
-    .page-header p{font-size:11.5px;margin-top:2px;}
-    .form-card{padding:18px 16px;}
-    .field-row{flex-direction:column;gap:0;}
-    .field label{font-size:9.5px;}
-    .field input,.field select,.field textarea{padding:8px 10px;font-size:13px;}
-    .btn{padding:7px 12px;font-size:12px;}
-    .rows{grid-template-columns:110px 1fr;font-size:11.5px;}
-    table.tbl{font-size:11.5px;}
-    table.tbl th,table.tbl td{padding:7px 8px;}
-  }
-  /* ---- Identiti SPPP (beza daripada SPP) ---- */
-  .topbar{border-top:3px solid var(--gold);}
-  .brand-tag{display:inline-block;background:var(--gold);color:#fff;font-weight:800;font-size:11px;letter-spacing:.08em;padding:2px 7px;border-radius:5px;margin-right:6px;vertical-align:1px;}
-  .card,.stat-card,.start-card,.step{box-shadow:0 1px 2px rgba(16,40,40,.05),0 4px 14px rgba(16,40,40,.05);}
-  .field label{letter-spacing:.04em;}
-  /* Dialog dalam halaman (ganti confirm/prompt yang tidak muncul dalam apps Android) */
-  .tdlg{position:fixed;inset:0;background:rgba(16,40,40,.45);display:none;align-items:center;justify-content:center;z-index:500;padding:20px;}
-  .tdlg.open{display:flex;}
-  .tdlg-box{background:#fff;border-radius:14px;max-width:420px;width:100%;padding:22px;box-shadow:0 24px 60px rgba(16,40,40,.25);border-top:4px solid var(--gold);}
-  .tdlg-box.bahaya{border-top-color:var(--coral);}
-  .tdlg-box h3{font-size:16px;margin-bottom:6px;color:var(--ink);}
-  .tdlg-box p{font-size:13.5px;color:var(--ink-dim);line-height:1.5;margin-bottom:12px;}
-  .tdlg-box textarea{width:100%;min-height:76px;border:1px solid var(--mist);border-radius:8px;padding:10px 12px;font-size:14px;font-family:inherit;background:var(--mist-2);color:var(--ink);resize:vertical;margin-bottom:12px;}
-  .tdlg-box textarea:focus{outline:none;border-color:var(--gold);}
-  .tdlg-act{display:flex;gap:10px;}
-  .tdlg-act button{flex:1;min-height:44px;border-radius:9px;font-size:14px;font-weight:700;font-family:inherit;cursor:pointer;border:1px solid var(--mist);background:#fff;color:var(--ink);}
-  .tdlg-act .ya{background:var(--gold);border-color:var(--gold);color:#fff;}
-  .tdlg-box.bahaya .tdlg-act .ya{background:var(--coral);border-color:var(--coral);}
-  .hero{display:flex;align-items:center;justify-content:space-between;gap:20px;background:var(--gold);color:#fff;border-radius:16px;padding:26px 28px;margin-bottom:22px;overflow:hidden;position:relative;}
-  .hero-kicker{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.85;}
-  .hero h2{color:#fff;font-size:26px;font-weight:800;margin:6px 0 6px;line-height:1.15;}
-  .hero p{font-size:13.5px;opacity:.9;max-width:460px;line-height:1.5;}
-  .hero-art{flex-shrink:0;opacity:.95;}
-  @media(max-width:768px){ .hero{padding:20px;} .hero h2{font-size:20px;} .hero-art{display:none;} }
-  .start-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-bottom:24px;}
-  .start-card{background:var(--paper);border:1px solid var(--mist);border-radius:var(--radius);padding:20px 22px;cursor:pointer;transition:border-color .15s,transform .15s;text-align:left;font-family:inherit;color:var(--ink);}
-  .start-card:hover{border-color:var(--gold);transform:translateY(-1px);}
-  .start-card .ic{width:40px;height:40px;border-radius:10px;background:rgba(15,110,106,0.12);display:flex;align-items:center;justify-content:center;margin-bottom:12px;}
-  .start-card h3{font-size:16px;margin-bottom:4px;}
-  .start-card p{font-size:12.5px;color:var(--ink-dim);line-height:1.5;}
-  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-bottom:24px;}
-  .step{background:var(--paper);border:1px solid var(--mist);border-radius:var(--radius);padding:14px 16px;font-size:12.5px;color:var(--ink-dim);line-height:1.5;}
-  .step b{display:block;color:var(--gold);font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px;}
-  .card-head{padding:16px 20px;border-bottom:1px solid var(--mist);}
-  .card-head h3{font-size:15px;}
-  .card-head p{font-size:12px;color:var(--ink-dim);margin-top:3px;}
-  .field input[readonly]{background:var(--navy-3);color:var(--gold-light);font-weight:700;cursor:default;}
-  .summary{display:none;background:var(--mist-2);border:1px solid var(--mist);border-radius:8px;padding:10px 14px;margin-bottom:14px;font-size:13px;color:var(--gold-light);}
-  .status-card{padding:20px 22px;margin-top:12px;}
-  .s-butiran{margin-top:10px;}
-  .field .hint{font-size:11.5px;color:var(--ink-dim);margin-top:5px;}
-  .peserta-wrap{display:none;border:1px solid var(--mist);border-left:3px solid var(--gold);border-radius:8px;padding:12px 14px 2px;margin-bottom:14px;background:var(--mist-2);}
-  .peserta-wrap.show{display:block;}
-  .peserta-tajuk{font-size:12px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px;}
-  .peserta-row{display:grid;grid-template-columns:1fr 110px 110px;gap:8px;margin-bottom:10px;align-items:end;}
-  .peserta-row label{font-size:11px;font-weight:600;color:var(--ink-dim);display:block;margin-bottom:4px;}
-  .peserta-row input,.peserta-row select{width:100%;border:1px solid var(--mist);border-radius:8px;padding:9px 10px;font-size:14px;font-family:inherit;color:var(--ink);background:#fff;}
-  .peserta-row input:focus,.peserta-row select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(15,110,106,0.12);}
-  .peserta-row select:disabled{background:var(--mist-2);color:var(--ink-dim);}
-  .peserta-nota{font-size:11.5px;color:var(--ink-dim);margin:0 0 10px;}
-  @media(max-width:640px){ .peserta-row{grid-template-columns:1fr 1fr;} .peserta-row .pn{grid-column:1 / -1;} }
-  .field input[type=file]{padding:8px 10px;background:var(--paper);cursor:pointer;}
-  .s-butiran summary{cursor:pointer;font-size:12.5px;font-weight:600;color:var(--gold);padding:4px 0;}
-  .status-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;}
-  .status-top .t{font-family:'Plus Jakarta Sans',-apple-system,Segoe UI,sans-serif;font-weight:700;font-size:16px;}
-  .status-top .s{font-size:12px;color:var(--ink-dim);margin-top:3px;}
-  .ref-box{font-family:'Plus Jakarta Sans',-apple-system,Segoe UI,sans-serif;font-size:22px;font-weight:700;color:var(--gold);letter-spacing:.04em;background:var(--mist-2);border:1px dashed var(--gold-dark);border-radius:10px;padding:12px;margin:6px 0 14px;}
-  </style>
+  *{box-sizing:border-box}
+  [hidden]{display:none !important}
+  html,body{margin:0;background:var(--krim);color:var(--teks);font-family:'Plus Jakarta Sans',system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+  button,input,select,textarea{font-family:inherit;font-size:15px}
+  .app{max-width:560px;margin:0 auto;min-height:100vh;padding-bottom:96px;position:relative}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  /* Header */
+  .hero{background:var(--teal);color:#fff;padding:20px 20px 24px;border-radius:0 0 24px 24px;display:flex;flex-direction:column;gap:14px}
+  .hero-top{display:flex;justify-content:space-between;align-items:center}
+  .hero small{font-size:13px;color:#CDEBEF}
+  .hero h1{margin:0;font-size:24px;font-weight:800;letter-spacing:-.5px}
+  .icon-btn{position:relative;width:44px;height:44px;border-radius:14px;border:none;background:rgba(255,255,255,.12);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
+  .bubble{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--oren-terang);color:var(--teks);font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center}
+  .search{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:0 14px;height:46px;color:var(--kelabu)}
+  .search input{flex:1;border:none;outline:none;background:transparent;color:var(--teks);min-width:0}
+  /* Chips */
+  .chips{display:flex;gap:8px;padding:18px 20px 6px;overflow-x:auto;scrollbar-width:none}
+  .chip{flex-shrink:0;height:38px;padding:0 16px;border-radius:999px;border:1px solid var(--garis2);background:#fff;color:#44403C;font-weight:600;font-size:13px;cursor:pointer}
+  .chip.on{background:var(--teal);border-color:var(--teal);color:#fff}
+  .sec-head{display:flex;justify-content:space-between;align-items:baseline;padding:12px 20px 10px}
+  .sec-head h2{margin:0;font-size:17px}
+  .sec-head span{font-size:12px;color:var(--kelabu)}
+  /* Grid */
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0 20px}
+  @media (min-width:520px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  .card{background:#fff;border-radius:18px;padding:10px;display:flex;flex-direction:column;gap:8px;box-shadow:0 1px 2px rgba(28,25,23,.06)}
+  .card.habis{opacity:.7}
+  .thumb{height:104px;border-radius:12px;background:var(--teal-soft);display:flex;align-items:center;justify-content:center;color:var(--teal);overflow:hidden}
+  .thumb img{width:100%;height:100%;object-fit:cover}
+  .badge{align-self:flex-start;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px}
+  .b-ADA{background:var(--hijau-bg);color:var(--hijau)} .b-RENDAH{background:var(--kuning-bg);color:var(--kuning)} .b-HABIS{background:var(--habis-bg);color:var(--habis)}
+  .nama{font-size:14px;font-weight:700;line-height:1.3}
+  .baki{font-size:12px;color:var(--kelabu)} .baki b{color:var(--teks)}
+  .btn{height:44px;border:none;border-radius:12px;font-weight:700;font-size:14px;cursor:pointer;padding:0 16px}
+  .btn-oren{background:var(--oren);color:#fff} .btn-teal{background:var(--teal);color:#fff}
+  .btn-garis{background:#fff;color:var(--teal);border:1px solid var(--teal)}
+  .btn-mati{background:var(--garis);color:var(--kelabu);cursor:not-allowed}
+  .btn-blok{width:100%;height:52px;border-radius:16px;font-size:15px;font-weight:800}
+  .btn:disabled{opacity:.6;cursor:not-allowed}
+  .stepper{display:flex;align-items:center;justify-content:space-between;gap:6px}
+  .stepper button{width:40px;height:40px;border-radius:10px;border:1px solid var(--garis2);background:#fff;font-size:18px;font-weight:700;color:var(--teks);cursor:pointer}
+  .stepper button.plus{background:var(--teal);border:none;color:#fff}
+  .stepper span{min-width:24px;text-align:center;font-weight:800}
+  /* Page header */
+  .phead{display:flex;align-items:center;gap:12px;padding:20px}
+  .phead h1{margin:0;font-size:22px;font-weight:800}
+  .back{width:44px;height:44px;border-radius:14px;background:#fff;border:1px solid var(--garis);display:flex;align-items:center;justify-content:center;color:var(--teks);cursor:pointer}
+  .box{background:#fff;border-radius:20px;padding:18px;margin:0 20px 16px;display:flex;flex-direction:column;gap:14px}
+  .line{display:flex;gap:12px;align-items:center}
+  .line .thumb{width:56px;height:56px;flex-shrink:0}
+  .line .info{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+  .buang{background:none;border:none;color:var(--oren);font-size:12px;font-weight:700;cursor:pointer;padding:4px 0;align-self:flex-start}
+  label.f{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600}
+  label.f input,label.f select,label.f textarea{height:46px;border:1px solid var(--garis2);border-radius:12px;padding:0 12px;background:#fff;color:var(--teks);width:100%;min-width:0}
+  label.f textarea{height:auto;padding:10px 12px;resize:vertical}
+  .dua{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .wajib{color:var(--oren)}
+  .muted{font-size:12px;color:var(--kelabu)}
+  .kosong{text-align:center;padding:40px 24px;color:var(--kelabu);display:flex;flex-direction:column;align-items:center;gap:12px}
+  /* Status */
+  .st-pill{font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;white-space:nowrap}
+  .s-Dihantar{background:#FFEDD5;color:#9A3412} .s-Sedang{background:var(--teal-soft);color:var(--teal)}
+  .s-Sedia{background:var(--hijau-bg);color:var(--hijau)} .s-Selesai{background:var(--habis-bg);color:var(--habis)}
+  .s-Ditolak{background:#FEE2E2;color:#991B1B} .s-Dibatalkan{background:var(--habis-bg);color:var(--habis)}
+  ol.tl{list-style:none;margin:0;padding:0}
+  ol.tl li{display:flex;gap:12px}
+  .tl-dot{width:24px;display:flex;flex-direction:column;align-items:center}
+  .tl-dot i{width:24px;height:24px;border-radius:12px;border:2px solid var(--garis2);background:#fff;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-style:normal;font-weight:800}
+  .tl-dot b{flex:1;width:2px;min-height:20px;background:var(--garis)}
+  li.done .tl-dot i{background:var(--teal);border-color:var(--teal)} li.done .tl-dot b{background:var(--teal)}
+  li.now .tl-dot i{background:var(--oren-terang);border-color:var(--oren-terang)}
+  li:last-child .tl-dot b{background:transparent}
+  .tl-txt{display:flex;flex-direction:column;gap:2px;padding-bottom:14px}
+  .tl-txt strong{font-size:14px} li.todo .tl-txt strong{color:var(--kelabu)}
+  .itab{display:grid;grid-template-columns:2fr 1fr 1fr;gap:6px;font-size:13px;align-items:center}
+  .itab.h{font-size:12px;color:var(--kelabu);font-weight:600}
+  .itab span:not(:first-child){text-align:center}
+  .nota{font-size:13px;border-radius:12px;padding:10px 12px}
+  .nota.k{background:var(--kuning-bg);color:var(--kuning)} .nota.m{background:#FEE2E2;color:#991B1B}
+  .ambil{background:var(--teal);color:#fff;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:12px}
+  .ambil .btn{background:var(--oren-terang);color:var(--teks)}
+  /* Nav */
+  nav.bawah{position:fixed;left:0;right:0;bottom:0;height:72px;padding-bottom:env(safe-area-inset-bottom);background:#fff;border-top:1px solid var(--garis);display:flex;justify-content:center;z-index:20}
+  nav.bawah .in{max-width:560px;width:100%;display:flex;justify-content:space-around;align-items:center}
+  nav.bawah button{position:relative;background:none;border:none;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600;color:var(--kelabu);min-width:72px;min-height:56px;justify-content:center;cursor:pointer}
+  nav.bawah button.on{color:var(--oren);font-weight:800}
+  nav.bawah .bubble{top:2px;right:14px}
+  /* Modal & toast */
+  .lapis{position:fixed;inset:0;background:rgba(28,25,23,.5);display:none;align-items:flex-end;justify-content:center;z-index:50}
+  .lapis.buka{display:flex}
+  .modal{background:#fff;width:100%;max-width:560px;border-radius:24px 24px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px}
+  .modal h3{margin:0;font-size:18px}
+  .modal .aksi{display:flex;gap:10px} .modal .aksi .btn{flex:1;height:50px}
+  .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--teks);color:#fff;padding:12px 16px;border-radius:12px;font-size:14px;max-width:90%;z-index:60;display:none}
+  .muat{display:flex;justify-content:center;padding:40px}
+  .spin{width:32px;height:32px;border-radius:50%;border:3px solid var(--garis);border-top-color:var(--teal);animation:p 0.8s linear infinite}
+  @keyframes p{to{transform:rotate(360deg)}}
+  .skel{background:linear-gradient(90deg,#f0eeec 25%,#e7e5e4 50%,#f0eeec 75%);background-size:200% 100%;animation:sk 1.2s infinite;border-radius:18px;height:240px}
+  @keyframes sk{to{background-position:-200% 0}}
+</style>
 </head>
 <body>
-
-  <div class="topbar">
-    <button class="hamburger-btn" id="hamburgerBtn" aria-label="Menu">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-    </button>
-    <div class="topbar-brand">
-      <div class="brand-mark"><img src="logo.png" width="34" height="34" style="object-fit:contain;" alt=""></div>
-      <div>
-        <div class="brand-name"><span class="brand-tag">SPPP</span>Tempahan</div>
-        <div class="brand-sub">Penginapan &amp; Penerbangan</div>
+<div class="app">
+  <!-- ========== KEDAI ========== -->
+  <section id="v-kedai">
+    <div class="hero">
+      <div class="hero-top">
+        <div><small>Selamat datang ke</small><h1 id="namaSistem">Mall Stok</h1></div>
+        <button class="icon-btn" onclick="pergi('troli')" aria-label="Buka troli">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.5L22 8H6"/></svg>
+          <span class="bubble" id="bubbleAtas" hidden>0</span>
+        </button>
       </div>
+      <label class="search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span class="sr">Cari item</span>
+        <input type="search" id="cari" placeholder="Cari kertas, pen, fail…" oninput="paparKedai()">
+      </label>
     </div>
-    <nav class="topbar-nav">
-      <a href="#" class="active" id="nav-utama">Utama</a>
-      <a href="#" id="nav-hotel">Mohon Hotel</a>
-      <a href="#" id="nav-flight">Mohon Penerbangan</a>
-      <a href="#" id="nav-status">Semak Status</a>
-    </nav>
-    <div class="topbar-right">
-      <a class="btn-admin" href="admin.html">Panel Admin</a>
+    <div class="chips" id="chips"></div>
+    <div class="sec-head"><h2 id="tajukKat">Semua item</h2><span id="kiraItem"></span></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <!-- ========== TROLI ========== -->
+  <section id="v-troli" hidden>
+    <div class="phead">
+      <button class="back" onclick="pergi('kedai')" aria-label="Kembali ke kedai"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+      <h1>Troli Saya</h1>
     </div>
-  </div>
+    <div id="troliIsi"></div>
+  </section>
 
-  <div class="app-layout">
-    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
-    <aside class="sidebar" id="sidebar">
-      <div class="sidebar-section">
-        <div class="sidebar-label">Menu</div>
-        <button class="sidebar-item active" id="sb-utama">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
-          Utama
-        </button>
-        <button class="sidebar-item" id="sb-hotel">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M3 20V8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v12M3 14h18M7 10h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-          Mohon Hotel
-        </button>
-        <button class="sidebar-item" id="sb-flight">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M2 16l20-6-3-2-7 2-6-5-2 1 4 6-4 1-2-1-1 1 3 3z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
-          Mohon Penerbangan
-        </button>
-        <button class="sidebar-item" id="sb-status">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-          Semak Status
-        </button>
-      </div>
-      <div class="sidebar-section">
-        <div class="sidebar-label">Maklumat</div>
-        <p class="sidebar-note">Keputusan permohonan akan dihantar ke emel anda. Simpan No. Rujukan untuk semak status. Borang boleh dicetak melalui pautan dalam emel keputusan.</p>
-      </div>
-    </aside>
-
-    <main class="main-content">
-      <!-- UTAMA -->
-      <div id="page-utama">
-        <div class="hero">
-          <div>
-            <div class="hero-kicker">SPPP &middot; Unit Pentadbiran</div>
-            <h2>Penempahan Penginapan &amp; Penerbangan</h2>
-            <p>Mohon penginapan hotel atau tiket penerbangan untuk urusan rasmi. Keputusan dihantar terus ke emel anda.</p>
-          </div>
-          <svg class="hero-art" width="150" height="96" viewBox="0 0 150 96" fill="none" aria-hidden="true">
-            <path d="M8 86h134" stroke="#fff" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"/>
-            <rect x="18" y="34" width="40" height="52" rx="3" stroke="#fff" stroke-width="2.5"/>
-            <path d="M28 46h6M42 46h6M28 58h6M42 58h6M28 70h6M42 70h6M34 86V78h8v8" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
-            <path d="M70 52l64-22-8-6-26 6-22-18-7 3 14 22-15 5-8-4-4 3 12 11z" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>
-            <path d="M84 70c14 0 26-4 40-12" stroke="#fff" stroke-opacity=".6" stroke-width="2" stroke-dasharray="4 6" stroke-linecap="round"/>
-          </svg>
-        </div>
-        <div class="start-grid">
-          <button class="start-card" id="go-hotel">
-            <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M3 20V8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v12M3 14h18M7 10h3" stroke="#0F6E6A" stroke-width="1.8" stroke-linecap="round"/></svg></div>
-            <h3>Mohon Hotel</h3><p>Penginapan untuk kursus, mesyuarat atau tugasan luar. Had sewa ikut gred.</p>
-          </button>
-          <button class="start-card" id="go-flight">
-            <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M2 16l20-6-3-2-7 2-6-5-2 1 4 6-4 1-2-1-1 1 3 3z" stroke="#0F6E6A" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
-            <h3>Mohon Penerbangan</h3><p>Tiket pergi dan balik dengan tarikh serta masa bertolak.</p>
-          </button>
-          <button class="start-card" id="go-status">
-            <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="#0F6E6A" stroke-width="1.8"/><path d="M20 20l-4-4" stroke="#0F6E6A" stroke-width="1.8" stroke-linecap="round"/></svg></div>
-            <h3>Semak Status</h3><p>Cari ikut No. Rujukan, nama, bahagian atau unit untuk lihat status terkini.</p>
-          </button>
-        </div>
-        <div class="steps">
-          <div class="step"><b>1 &middot; Mohon</b>Isi borang hotel atau penerbangan dan hantar.</div>
-          <div class="step"><b>2 &middot; Kelulusan</b>Hotel &amp; penerbangan: PPB / Pengurus Besar &rarr; Pegawai Pentadbir &rarr; Ketua Akauntan &rarr; PPB (Khidmat Pengurusan), kemudian Unit Pentadbiran membuat tempahan hotel / tiket.</div>
-          <div class="step"><b>3 &middot; Keputusan</b>Emel dihantar sama ada diluluskan atau ditolak. Semak peringkat terkini di Semak Status.</div>
-        </div>
-        <div class="card" style="overflow:hidden;">
-          <div class="card-head"><h3>Kelayakan Sewa Hotel Ikut Gred</h3><p>Had sewa hotel 1 malam dan elaun lojing. "Sebenar" = kos sebenar mengikut jenis bilik.</p></div>
-          <div style="overflow-x:auto;" id="kelayakanWrap"><div class="empty-state" style="border:none;">Memuatkan...</div></div>
-        </div>
-      </div>
-
-      <!-- HOTEL -->
-      <div id="page-hotel" style="display:none;">
-        <div class="page-header"><h2>Mohon Hotel</h2><p>Hantar permohonan penginapan hotel untuk urusan rasmi</p></div>
-        <div class="card form-card">
-          <div class="form-error" id="h_error"></div>
-          <div class="form-section">Maklumat Pemohon</div>
-          <div class="field"><label>Nama Pemohon</label><input type="text" id="h_nama" placeholder="Nama penuh"></div>
-          <div class="field-row">
-            <div class="field"><label>Bahagian</label><select id="h_bahagian"><option value="">-- Pilih Bahagian --</option></select></div>
-            <div class="field"><label>Unit <span>(pilihan)</span></label><select id="h_unit"><option value="">-- Pilih Bahagian dahulu --</option></select></div>
-          </div>
-          <div class="field-row">
-            <div class="field"><label>Emel</label><input type="email" id="h_emel" placeholder="Keputusan dihantar ke emel ini"></div>
-            <div class="field"><label>No. Telefon <span>(pilihan)</span></label><input type="tel" id="h_noTelefon" placeholder="Contoh: 019-1234567"></div>
-          </div>
-          <div class="field-row">
-            <div class="field"><label>Skim</label><select id="h_skim"><option value="">-- Pilih Skim --</option><option value="N">N</option><option value="G">G</option><option value="F">F</option><option value="W">W</option><option value="H">H</option><option value="KP">KP</option><option value="J">J</option><option value="S">S</option><option value="VU">VU</option><option value="PSH">PSH</option></select></div>
-            <div class="field" id="h_gredWrap"><label>Gred</label><select id="h_gred"><option value="">-- Pilih Gred --</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="9">9</option><option value="10">10</option><option value="12">12</option><option value="13">13</option><option value="14">14</option></select></div>
-            <div class="field" id="h_akadWrap" style="display:none;"><label>Kelayakan Akademik</label><select id="h_akademik"><option value="">-- Pilih --</option><option>Ijazah Sarjana Muda</option><option>STPM / Diploma</option><option>SPM / PMR dan ke bawah</option></select></div>
-          </div>
-          <div class="field"><label>Tujuan / Program</label><textarea id="h_tujuan" placeholder="Contoh: Menghadiri Kursus Pengurusan Aset"></textarea></div>
-          <div class="field"><label for="h_bilOrang">Bilangan Orang <span>(tidak termasuk PKA / pemandu)</span></label><input type="number" id="h_bilOrang" min="1" max="200" step="1" inputmode="numeric" placeholder="Termasuk pemohon, contoh: 3"></div>
-          <div class="peserta-wrap" id="h_pesertaWrap"></div>
-          <div class="field"><label for="h_peruntukan">Peruntukan</label><select id="h_peruntukan"><option value="">-- Pilih Peruntukan --</option><option>Pembangunan</option><option>Dalaman</option></select></div>
-          <div class="field-row" id="h_kodWrap" style="display:none;">
-            <div class="field"><label for="h_projectCode">Project Code <span id="h_kodNota">(wajib untuk Pembangunan)</span></label>
-              <select id="h_projectCodePilih" style="display:none;"></select>
-              <input type="text" id="h_projectCode" placeholder="Contoh: P12345" style="text-transform:uppercase;"></div>
-            <div class="field"><label for="h_votHead">Vot Head</label>
-              <select id="h_votHeadPilih" style="display:none;"></select>
-              <input type="text" id="h_votHead" placeholder="Contoh: B21000" style="text-transform:uppercase;"></div>
-          </div>
-          <div class="field" id="h_bakiWrap" style="display:none;"><label for="h_bakiPeruntukan">Baki Peruntukan (RM)</label>
-            <input type="text" id="h_bakiPeruntukan" inputmode="decimal" placeholder="Contoh: 15000.00">
-            <div class="hint">Baki peruntukan semasa sebelum permohonan ini.</div></div>
-          <div class="field"><label for="h_lampiran">Lampiran <span>(pilihan)</span></label>
-            <input type="file" id="h_lampiran" accept=".jpg,.jpeg,.png,.pdf,.doc,.docx,image/jpeg,image/png,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
-            <div class="hint">Sila upload fail yang telah diluluskan (jika perlu). JPG, PNG, PDF atau Word, maksimum 5 MB.</div>
-          </div>
-          <div class="summary" id="h_kelayakan"></div>
-          <div class="form-section" style="margin-top:8px;">Maklumat Hotel</div>
-          <div class="field-row">
-            <div class="field"><label for="h_daerahPilih">Daerah / Destinasi</label><select id="h_daerahPilih"><option value="">Memuatkan senarai...</option></select></div>
-            <div class="field"><label for="h_hotelPilih">Nama Hotel</label><select id="h_hotelPilih" disabled><option value="">-- Pilih destinasi dahulu --</option></select></div>
-          </div>
-          <div class="field-row">
-            <div class="field" id="h_daerahLainWrap" style="display:none;"><label for="h_daerah">Nyatakan destinasi</label><input type="text" id="h_daerah" placeholder="Contoh: Ranau"></div>
-            <div class="field" id="h_hotelLainWrap" style="display:none;"><label for="h_namaHotel">Nyatakan nama hotel</label><input type="text" id="h_namaHotel" placeholder="Nama hotel yang tiada dalam senarai"></div>
-          </div>
-          <div class="field-row">
-            <div class="field"><label>Tarikh Masuk</label><input type="date" id="h_tarikhMasuk"></div>
-            <div class="field"><label>Tarikh Keluar</label><input type="date" id="h_tarikhKeluar"></div>
-            <div class="field" style="max-width:170px;"><label>Tempoh</label><input type="text" id="h_bilMalam" readonly placeholder="Auto" tabindex="-1"></div>
-          </div>
-          <div class="summary" id="h_aliran"></div>
-          <div style="display:flex;gap:10px;">
-            <button class="btn btn-primary" id="h_submitBtn" style="flex:1;padding:11px;">Hantar Permohonan</button>
-            <button class="btn btn-batal" style="padding:11px 18px;">Batal</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- PENERBANGAN -->
-      <div id="page-flight" style="display:none;">
-        <div class="page-header"><h2>Mohon Penerbangan</h2><p>Hantar permohonan tiket penerbangan untuk urusan rasmi</p></div>
-        <div class="card form-card">
-          <div class="form-error" id="p_error"></div>
-          <div class="form-section">Maklumat Pemohon</div>
-          <div class="field"><label>Nama Pemohon</label><input type="text" id="p_nama" placeholder="Nama penuh"></div>
-          <div class="field-row">
-            <div class="field"><label>Bahagian</label><select id="p_bahagian"><option value="">-- Pilih Bahagian --</option></select></div>
-            <div class="field"><label>Unit <span>(pilihan)</span></label><select id="p_unit"><option value="">-- Pilih Bahagian dahulu --</option></select></div>
-          </div>
-          <div class="field-row">
-            <div class="field"><label>Emel</label><input type="email" id="p_emel" placeholder="Keputusan dihantar ke emel ini"></div>
-            <div class="field"><label>No. Telefon <span>(pilihan)</span></label><input type="tel" id="p_noTelefon" placeholder="Contoh: 019-1234567"></div>
-          </div>
-          <div class="field-row">
-            <div class="field"><label>Skim</label><select id="p_skim"><option value="">-- Pilih Skim --</option><option value="N">N</option><option value="G">G</option><option value="F">F</option><option value="W">W</option><option value="H">H</option><option value="KP">KP</option><option value="J">J</option><option value="S">S</option><option value="VU">VU</option><option value="PSH">PSH</option></select></div>
-            <div class="field" id="p_gredWrap"><label>Gred</label><select id="p_gred"><option value="">-- Pilih Gred --</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="9">9</option><option value="10">10</option><option value="12">12</option><option value="13">13</option><option value="14">14</option></select></div>
-            <div class="field" id="p_akadWrap" style="display:none;"><label>Kelayakan Akademik</label><select id="p_akademik"><option value="">-- Pilih --</option><option>Ijazah Sarjana Muda</option><option>STPM / Diploma</option><option>SPM / PMR dan ke bawah</option></select></div>
-          </div>
-          <div class="field"><label>Tujuan / Program</label><textarea id="p_tujuan" placeholder="Contoh: Menghadiri Kursus Pengurusan Aset"></textarea></div>
-          <div class="field"><label for="p_bilOrang">Bilangan Orang <span>(tidak termasuk PKA / pemandu)</span></label><input type="number" id="p_bilOrang" min="1" max="200" step="1" inputmode="numeric" placeholder="Termasuk pemohon, contoh: 3"></div>
-          <div class="peserta-wrap" id="p_pesertaWrap"></div>
-          <div class="field"><label for="p_peruntukan">Peruntukan</label><select id="p_peruntukan"><option value="">-- Pilih Peruntukan --</option><option>Pembangunan</option><option>Dalaman</option></select></div>
-          <div class="field-row" id="p_kodWrap" style="display:none;">
-            <div class="field"><label for="p_projectCode">Project Code <span id="p_kodNota">(wajib untuk Pembangunan)</span></label>
-              <select id="p_projectCodePilih" style="display:none;"></select>
-              <input type="text" id="p_projectCode" placeholder="Contoh: P12345" style="text-transform:uppercase;"></div>
-            <div class="field"><label for="p_votHead">Vot Head</label>
-              <select id="p_votHeadPilih" style="display:none;"></select>
-              <input type="text" id="p_votHead" placeholder="Contoh: B21000" style="text-transform:uppercase;"></div>
-          </div>
-          <div class="field" id="p_bakiWrap" style="display:none;"><label for="p_bakiPeruntukan">Baki Peruntukan (RM)</label>
-            <input type="text" id="p_bakiPeruntukan" inputmode="decimal" placeholder="Contoh: 15000.00">
-            <div class="hint">Baki peruntukan semasa sebelum permohonan ini.</div></div>
-          <div class="field"><label for="p_lampiran">Lampiran <span>(pilihan)</span></label>
-            <input type="file" id="p_lampiran" accept=".jpg,.jpeg,.png,.pdf,.doc,.docx,image/jpeg,image/png,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
-            <div class="hint">Sila upload fail yang telah diluluskan (jika perlu). JPG, PNG, PDF atau Word, maksimum 5 MB.</div>
-          </div>
-          <div class="form-section" style="margin-top:8px;">Maklumat Penerbangan</div>
-          <div class="field-row">
-            <div class="field"><label>Dari</label><input type="text" id="p_dari" placeholder="Contoh: Kota Kinabalu"></div>
-            <div class="field"><label>Destinasi</label><input type="text" id="p_destinasi" placeholder="Contoh: Kuala Lumpur"></div>
-          </div>
-          <div class="field-row">
-            <div class="field"><label>Tarikh Pergi</label><input type="date" id="p_tarikhPergi"></div>
-            <div class="field"><label>Masa Bertolak (Pergi)</label><input type="time" id="p_masaPergi"></div>
-          </div>
-          <div class="field-row">
-            <div class="field"><label>Tarikh Balik</label><input type="date" id="p_tarikhBalik"></div>
-            <div class="field"><label>Masa Bertolak (Balik)</label><input type="time" id="p_masaBalik"></div>
-          </div>
-          <div class="field-row">
-            <div class="field"><label>Kelas</label><select id="p_kelas"><option value="Ekonomi">Ekonomi</option><option value="Bisnes">Bisnes</option></select>
-              <div class="hint" id="p_kelasNota" style="display:none;">Dikunci: VU7 / Gred 14 layak kelas Bisnes.</div></div>
-            <div class="field"></div>
-          </div>
-          <div class="summary" id="p_aliran"></div>
-          <div style="display:flex;gap:10px;">
-            <button class="btn btn-primary" id="p_submitBtn" style="flex:1;padding:11px;">Hantar Permohonan</button>
-            <button class="btn btn-batal" style="padding:11px 18px;">Batal</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- SEMAK STATUS -->
-      <div id="page-status" style="display:none;">
-        <div class="page-header"><h2>Semak Status</h2><p>Cari guna <b>mana-mana satu</b> maklumat di bawah. Isi lebih banyak untuk carian yang lebih tepat.</p></div>
-        <div class="card form-card">
-          <div class="form-error" id="s_error"></div>
-          <div class="field-row">
-            <div class="field"><label for="s_id">No. Rujukan</label><input type="text" id="s_id" placeholder="Contoh: HTL-2026-0001" style="text-transform:uppercase;"></div>
-            <div class="field"><label for="s_nama">Nama Pemohon</label><input type="text" id="s_nama" placeholder="Sebahagian nama pun boleh"></div>
-          </div>
-          <div class="field-row">
-            <div class="field"><label for="s_bahagian">Bahagian</label><select id="s_bahagian"><option value="">-- Semua Bahagian --</option></select></div>
-            <div class="field"><label for="s_unit">Unit</label><select id="s_unit"><option value="">-- Pilih Bahagian dahulu --</option></select></div>
-          </div>
-          <div style="display:flex;gap:10px;">
-            <button class="btn btn-primary" id="s_btn" style="flex:1;padding:11px;">Cari</button>
-            <button class="btn" id="s_reset" style="padding:11px 18px;">Kosongkan</button>
-          </div>
-        </div>
-        <div id="s_hasil" style="max-width:620px;"></div>
-      </div>
-    </main>
-  </div>
-
-  <div class="toast" id="toast"></div>
-
-  <div class="modal-overlay" id="doneModal">
-    <div class="modal" style="text-align:center;">
-      <div class="modal-head"><h2>Permohonan Dihantar</h2><button class="modal-close" id="doneClose">&times;</button></div>
-      <div class="modal-body">
-        <p style="color:var(--ink-dim);font-size:13px;">No. Rujukan anda:</p>
-        <div class="ref-box" id="doneRef"></div>
-        <p style="color:var(--ink-dim);font-size:12.5px;margin-bottom:16px;">Simpan nombor ini. Keputusan akan dihantar ke emel anda.</p>
-        <a class="btn btn-primary" id="donePrint" style="width:100%;padding:10px;" target="_blank">Cetak Borang Permohonan</a>
-      </div>
+  <!-- ========== PERMOHONAN SAYA ========== -->
+  <section id="v-status" hidden>
+    <div class="phead">
+      <button class="back" onclick="pergi('kedai')" aria-label="Kembali ke kedai"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+      <h1>Permohonan Saya</h1>
     </div>
-  </div>
+    <div style="padding:0 20px 16px">
+      <label class="f">Cari permohonan
+        <span style="display:flex;gap:8px">
+          <input type="search" id="carianStatus" placeholder="No. permohonan, nama, bahagian, unit atau no. telefon" onkeydown="if(event.key==='Enter')semak()">
+          <button class="btn btn-teal" onclick="semak()">Semak</button>
+        </span>
+      </label>
+      <span class="muted" style="display:block;margin-top:6px">Contoh: <i>STK-2026-0001</i>, <i>Ahmad</i>, <i>Pentadbiran</i>, <i>0198091990</i>. Boleh gabung: <i>ahmad pentadbiran</i>.</span>
+    </div>
+    <div id="hasilStatus"></div>
+  </section>
+</div>
 
-  <script>
-    // ====================== KONFIGURASI - WAJIB TUKAR ======================
-    // URL web app GAS (Deploy > Web app). Mesti berakhir dengan /exec
-    const API_URL = 'https://script.google.com/macros/s/AKfycbyEwpuhwYUSzjXIXdtzObAGg1aG1QZt_wypu5b6EzTmMeNBwEvjF7iN7jtU-CWqvmVoJg/exec';
-    // Senarai LALAI (sandaran). Senarai sebenar dibaca dari tab "Senarai_Unit" dalam Google Sheet jika ada.
-    const BAHAGIAN_OPTIONS = ['Pejabat Pengurus Besar','Khidmat Pengurusan','Perancangan dan Pembangunan Strategik','Pembangunan Nelayan','Pembangunan Industri Perikanan','Board Of Director (BOD)'];
-    const UNIT_GROUPS = {
-      'Pejabat Pengurus Besar': ['Unit Pengurusan Petroleum','Unit Audit Dalam','Unit Pemasaran','Unit Perundangan dan Penguatkuasaan','Unit Komunikasi Korporat','Unit Kejuruteraan'],
-      'Khidmat Pengurusan': ['Unit Pentadbiran','Unit Akaun dan Kewangan','Unit Sumber Manusia','Unit Teknologi Maklumat','Unit Pengurusan Harta'],
-      'Perancangan dan Pembangunan Strategik': ['Unit Perancangan Pembangunan','Unit Pelaburan','Unit Pemantauan'],
-      'Pembangunan Nelayan': ['Unit Pengurusan Kredit','Unit Pengurusan Kompleks'],
-      'Pembangunan Industri Perikanan': [], // tiada unit di Ibu Pejabat
-      'Board Of Director (BOD)': []
-    };
-    // =========================================================================
+<nav class="bawah" aria-label="Navigasi utama"><div class="in">
+  <button id="n-kedai" class="on" onclick="pergi('kedai')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9 4.5 4h15L21 9"/><path d="M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M5 13v7h14v-7"/></svg>Kedai</button>
+  <button id="n-troli" onclick="pergi('troli')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.5L22 8H6"/></svg>Troli<span class="bubble" id="bubbleBawah" hidden>0</span></button>
+  <button id="n-status" onclick="pergi('status')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>Permohonan Saya</button>
+</div></nav>
 
-    async function api(action, params) {
-      if (API_URL.indexOf('GANTI') === 0) throw new Error('API_URL belum ditetapkan. Sila kemas kini bahagian KONFIGURASI.');
-      const url = new URL(API_URL);
-      url.searchParams.set('action', action);
-      if (params) Object.keys(params).forEach(function (k) {
-        if (params[k] !== undefined && params[k] !== null && params[k] !== '') url.searchParams.set(k, params[k]);
-      });
-      const res = await fetch(url.toString());
-      const json = await res.json();
-      if (!json.success) throw new Error(json.error || 'Ralat tidak diketahui');
-      return json.data;
-    }
-    function escapeHtml(s) {
-      return String(s === null || s === undefined ? '' : s).replace(/[&<>"']/g, function (c) {
-        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-      });
-    }
-    function showToast(msg, isError) {
-      var t = document.getElementById('toast');
-      t.textContent = msg;
-      t.className = 'toast show' + (isError ? ' error' : '');
-      clearTimeout(showToast._t);
-      showToast._t = setTimeout(function () { t.className = 'toast'; }, 4500);
-    }
-    function rm(n) { return (n || n === 0) ? 'RM' + Number(n).toFixed(2) : ''; }
-    function rowsHtml(list) {
-      return '<div class="rows">' + list.filter(function (r) { return r[1] !== '' && r[1] !== null && r[1] !== undefined && r[1] !== '-'; })
-        .map(function (r) { return '<b>' + escapeHtml(r[0]) + '</b><span>' + escapeHtml(r[1]) + '</span>'; }).join('') + '</div>';
-    }
-    /** 3 -> "4 hari 3 malam" */
-    function tempoh(malam) { var n = Number(malam) || 0; return n ? (n + 1) + ' hari ' + n + ' malam' : ''; }
-    const SKIM_LIST = ['N', 'G', 'F', 'W', 'H', 'KP', 'J', 'S', 'VU', 'PSH'];
-    const GRED_LIST = ['1', '2', '3', '5', '6', '7', '9', '10', '12', '13', '14'];
-    /** "N9", "KP12", "VU", "PSH (STPM / Diploma)" */
-    function skimGred(b) {
-      if (!b.skim) return '';
-      if (b.skim === 'PSH') return 'PSH' + (b.akademik ? ' (' + b.akademik + ')' : '');
-      if (b.skim === 'VU') return 'VU' + (b.gred || '');
-      if (b.skim === 'SSM' || b.skim === 'SSPA') return b.skim + ' ' + (b.gred || '');
-      return b.skim + (b.gred || '');
-    }
-    function fmtRM(n) { return n === '' || n == null || isNaN(Number(n)) ? '' : 'RM' + Number(n).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
-    function butiranPermohonan(b) {
-      var asas = [['Skim / gred', skimGred(b)], ['Tujuan / program', b.tujuan], ['Bilangan orang', b.bilOrang ? b.bilOrang + ' orang (tidak termasuk PKA)' : ''],
-        ['Peruntukan', teksPeruntukan(b)], ['Lampiran', b.lampiran ? b.lampiran.nama : '']];
-      if (b.jenis === 'Hotel') return asas.concat([
-        ['Daerah / destinasi', b.daerah], ['Nama hotel', b.namaHotel],
-        ['Tarikh', b.tarikhMasuk + '  \u2192  ' + b.tarikhKeluar], ['Tempoh', tempoh(b.bilMalam)]
-      ]);
-      return asas.concat([
-        ['Dari \u2192 Destinasi', b.dari + '  \u2192  ' + b.destinasi],
-        ['Pergi', b.tarikhPergi + ', bertolak ' + b.masaPergi + (b.noPergi ? ' (' + b.noPergi + ')' : '')],
-        ['Balik', b.tarikhBalik + ', bertolak ' + b.masaBalik + (b.noBalik ? ' (' + b.noBalik + ')' : '')],
-        ['Syarikat', b.syarikat], ['Kelas', b.kelas]
-      ]);
-    }
-    function teksPeruntukan(b) {
-      return [b.peruntukan, b.projectCode ? 'Project Code ' + b.projectCode : '', b.votHead ? 'Vot Head ' + b.votHead : '',
-        fmtRM(b.bakiPeruntukan) ? 'Baki ' + fmtRM(b.bakiPeruntukan) : ''].filter(function (x) { return x; }).join(' \u00b7 ');
-    }
-    // Project Code & Vot Head muncul selepas Peruntukan dipilih
-    ['h', 'p'].forEach(function (px) {
-      document.getElementById(px + '_peruntukan').addEventListener('change', function () {
-        document.getElementById(px + '_kodWrap').style.display = this.value ? '' : 'none';
-        document.getElementById(px + '_bakiWrap').style.display = this.value ? '' : 'none';
-        document.getElementById(px + '_kodNota').textContent = this.value === 'Pembangunan' ? '(wajib)' : '(jika ada)';
-      });
-    });
-    function populateUnitSelect(selectEl, bahagian) {
-      if (!bahagian) { selectEl.innerHTML = '<option value="">-- Pilih Bahagian dahulu --</option>'; selectEl.disabled = true; return; }
-      var units = UNIT_GROUPS[bahagian] || [];
-      if (!units.length) { selectEl.innerHTML = '<option value="">(Tiada unit)</option>'; selectEl.disabled = true; return; }
-      selectEl.innerHTML = '<option value="">-- Pilih Unit --</option>' + units.map(function (u) { return '<option value="' + escapeHtml(u) + '">' + escapeHtml(u) + '</option>'; }).join('');
-      selectEl.disabled = false;
-    }
-    function setupDrawer() {
-      var sb = document.getElementById('sidebar'), bd = document.getElementById('sidebarBackdrop');
-      document.getElementById('hamburgerBtn').addEventListener('click', function () { sb.classList.add('open'); bd.classList.add('open'); });
-      bd.addEventListener('click', closeDrawer);
-    }
-    function closeDrawer() {
-      document.getElementById('sidebar').classList.remove('open');
-      document.getElementById('sidebarBackdrop').classList.remove('open');
-    }
-    /** Navigasi: setiap halaman ada #page-X, #sb-X dan (pilihan) #nav-X */
-    function setupPages(pages, onShow) {
-      function show(p) {
-        pages.forEach(function (x) {
-          document.getElementById('page-' + x).style.display = x === p ? 'block' : 'none';
-          var sb = document.getElementById('sb-' + x); if (sb) sb.className = 'sidebar-item' + (x === p ? ' active' : '');
-          var nv = document.getElementById('nav-' + x); if (nv) nv.className = x === p ? 'active' : '';
-        });
-        window.scrollTo(0, 0);
-        if (onShow) onShow(p);
-      }
-      pages.forEach(function (x) {
-        var sb = document.getElementById('sb-' + x); if (sb) sb.addEventListener('click', function () { show(x); closeDrawer(); });
-        var nv = document.getElementById('nav-' + x); if (nv) nv.addEventListener('click', function (e) { e.preventDefault(); show(x); });
-      });
-      return show;
-    }
-    var showPage = setupPages(['utama', 'hotel', 'flight', 'status']);
-    setupDrawer();
-    document.getElementById('go-hotel').addEventListener('click', function () { showPage('hotel'); });
-    document.getElementById('go-flight').addEventListener('click', function () { showPage('flight'); });
-    document.getElementById('go-status').addEventListener('click', function () { showPage('status'); });
-    Array.prototype.forEach.call(document.querySelectorAll('.btn-batal'), function (b) {
-      b.addEventListener('click', function () { showPage('utama'); });
-    });
+<div class="lapis" id="lapis" onclick="if(event.target===this)tutupModal()"><div class="modal" id="modal" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast" role="status"></div>
 
-    function $(id) { return document.getElementById(id); }
-    function v(id) { return $(id).value.trim(); }
-    function pad(n) { return n < 10 ? '0' + n : '' + n; }
-    function today() { var d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+<script>
+/* =========================================================
+   KONFIGURASI
+   ========================================================= */
+const API_URL = 'https://script.google.com/macros/s/AKfycbwBndMosda91sMZAsgKqc1Xfri9S5FyhCEObMo0L2qHgX1Tce8Gmx8nE3bGaCK24IBCPA/exec';
 
-    // ---------- Jadual kelayakan ----------
-    async function loadKelayakan() {
-      var el = $('kelayakanWrap');
-      try {
-        var rows = await api('getJadualKelayakan');
-        var had = function (r) { return r.had === null ? 'Sebenar' + (r.jenisBilik ? ' (' + r.jenisBilik + ')' : '') : r.had.toFixed(2); };
-        // Gabung baris SSM & SSPA yang sama kelayakan (padanan ikut elaun lojing), seperti jadual asal.
-        var tahap = [];
-        rows.filter(function (r) { return r.skim !== 'PSH'; }).forEach(function (r) {
-          var t = tahap.find(function (x) { return x.lojing === r.lojing && x.had === had(r); });
-          if (!t) { t = { lojing: r.lojing, had: had(r), ssm: '-', sspa: '-' }; tahap.push(t); }
-          t[r.skim === 'SSPA' ? 'sspa' : 'ssm'] = r.label;
-        });
-        var psh = rows.filter(function (r) { return r.skim === 'PSH'; });
-        var h = '<table class="tbl"><thead><tr><th>Gred SSM</th><th>Gred SSPA</th><th>Sewa Hotel (RM)</th><th>Elaun Lojing (RM)</th></tr></thead><tbody>' +
-          tahap.map(function (t) {
-            return '<tr><td>' + escapeHtml(t.ssm) + '</td><td>' + escapeHtml(t.sspa) + '</td><td>' + escapeHtml(t.had) + '</td><td>' + (t.lojing !== null ? t.lojing.toFixed(2) : '-') + '</td></tr>';
-          }).join('') + '</tbody></table>';
-        if (psh.length) {
-          h += '<div style="padding:14px 12px 6px;font-size:12px;font-weight:700;color:var(--ink);">Pekerja Sambilan Harian (PSH)</div>' +
-            '<table class="tbl"><thead><tr><th>Kelayakan Akademik</th><th>Sewa Hotel (RM)</th><th>Elaun Lojing (RM)</th></tr></thead><tbody>' +
-            psh.map(function (r) {
-              return '<tr><td>' + escapeHtml(r.akademik) + '</td><td>' + escapeHtml(had(r)) + '</td><td>' + (r.lojing !== null ? r.lojing.toFixed(2) : '-') + '</td></tr>';
-            }).join('') + '</tbody></table>';
-        }
-        el.innerHTML = h;
-      } catch (e) {
-        el.innerHTML = '<div class="empty-state" style="border:none;">Gagal memuatkan: ' + escapeHtml(e.message) + '</div>';
-      }
-    }
+/* =========================================================
+   KEADAAN
+   ========================================================= */
+let KATALOG = { kategori: [], item: [], senaraiUnit: { bahagian: [], unit: {} }, lokasiStor: '' };
+let katPilih = 'Semua';
+let TROLI = simpanBaca('ms_troli', {});        // { idItem: kuantiti }
+let PEMOHON = simpanBaca('ms_pemohon', null);  // maklumat pemohon tersimpan
 
-    // ---------- Borang ----------
-    /** Isi dropdown Bahagian (borang hotel, penerbangan & Semak Status); kekalkan pilihan semasa jika masih ada. */
-    function isiBahagian() {
-      [['h', '-- Pilih Bahagian --'], ['p', '-- Pilih Bahagian --'], ['s', '-- Semua Bahagian --']].forEach(function (x) {
-        var sel = $(x[0] + '_bahagian'), lama = sel.value;
-        sel.innerHTML = '<option value="">' + x[1] + '</option>' +
-          BAHAGIAN_OPTIONS.map(function (b) { return '<option value="' + escapeHtml(b) + '">' + escapeHtml(b) + '</option>'; }).join('');
-        sel.value = BAHAGIAN_OPTIONS.indexOf(lama) >= 0 ? lama : '';
-        if (sel.value !== lama) populateUnitSelect($(x[0] + '_unit'), sel.value);
-      });
-    }
-    ['h', 'p'].forEach(function (px) {
-      var sel = $(px + '_bahagian');
-      sel.innerHTML = '<option value="">-- Pilih Bahagian --</option>' +
-        BAHAGIAN_OPTIONS.map(function (b) { return '<option value="' + escapeHtml(b) + '">' + escapeHtml(b) + '</option>'; }).join('');
-      populateUnitSelect($(px + '_unit'), '');
-      sel.addEventListener('change', function () { populateUnitSelect($(px + '_unit'), this.value); });
-    });
-    // Senarai sebenar dari tab Senarai_Unit (jika ada); jika tiada, senarai lalai di atas kekal.
-    (async function () {
-      try {
-        var s = await api('getSenaraiUnit');
-        if (!s || !s.bahagian || !s.bahagian.length) return;
-        BAHAGIAN_OPTIONS.length = 0; Array.prototype.push.apply(BAHAGIAN_OPTIONS, s.bahagian);
-        Object.keys(UNIT_GROUPS).forEach(function (k) { delete UNIT_GROUPS[k]; });
-        Object.keys(s.unit).forEach(function (k) { UNIT_GROUPS[k] = s.unit[k]; });
-        isiBahagian();
-      } catch (e) { /* guna senarai lalai */ }
-    })();
-    ['h_tarikhMasuk', 'h_tarikhKeluar', 'p_tarikhPergi', 'p_tarikhBalik'].forEach(function (id) { $(id).min = today(); });
-    $('h_tarikhMasuk').addEventListener('change', function () { if (this.value) $('h_tarikhKeluar').min = this.value; kiraMalam(); });
-    $('p_tarikhPergi').addEventListener('change', function () { if (this.value) $('p_tarikhBalik').min = this.value; });
-    $('h_tarikhKeluar').addEventListener('change', kiraMalam);
-    $('h_tarikhMasuk').addEventListener('input', kiraMalam);
-    $('h_tarikhKeluar').addEventListener('input', kiraMalam);
+function simpanBaca(k, lalai) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : lalai; } catch (e) { return lalai; } }
+function simpanTulis(k, v) { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 
-    /** Tempoh dikira automatik dari tarikh masuk & keluar, contoh "4 hari 3 malam". */
-    function kiraMalam() {
-      var a = v('h_tarikhMasuk'), b = v('h_tarikhKeluar'), el = $('h_bilMalam');
-      if (!a || !b) { el.value = ''; el.style.color = ''; return; }
-      var malam = Math.round((new Date(b + 'T00:00:00') - new Date(a + 'T00:00:00')) / 86400000);
-      el.value = malam >= 1 ? (malam + 1) + ' hari ' + malam + ' malam' : 'Tarikh salah';
-      el.style.color = malam >= 1 ? '' : 'var(--coral)';
-      paparAliran();
-    }
+/* =========================================================
+   API
+   ========================================================= */
+async function api(action, data) {
+  const res = await fetch(API_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(Object.assign({ action: action }, data || {}))
+  });
+  if (!res.ok) throw new Error('Rangkaian bermasalah (' + res.status + ')');
+  const j = await res.json();
+  if (!j.ok) throw new Error(j.mesej || 'Ralat tidak diketahui');
+  return j;
+}
 
-    // Pelulus peringkat 1 ikut tempoh & bahagian (mesti sama dengan Code.gs: rantaian_)
-    const HAD_HARI_PENGURUS_BESAR = 3;
-    const PPB_BAHAGIAN = {
-      'Khidmat Pengurusan': 'PPB (Khidmat Pengurusan)',
-      'Perancangan dan Pembangunan Strategik': 'PPB (Perancangan dan Pembangunan Strategik)',
-      'Pembangunan Nelayan': 'PPB (Pembangunan Nelayan)',
-      'Pembangunan Industri Perikanan': 'PPB (Pembangunan Industri Perikanan)'
-    };
-    // Hotel: hari = malam + 1. Penerbangan: tarikh pergi hingga balik (termasuk kedua-dua).
-    function paparAliran() {
-      [['h', 'h_tarikhMasuk', 'h_tarikhKeluar', 1], ['p', 'p_tarikhPergi', 'p_tarikhBalik', 0]].forEach(function (x) {
-        var el = $(x[0] + '_aliran'), a = v(x[1]), b = v(x[2]), bah = v(x[0] + '_bahagian');
-        var beza = a && b ? Math.round((new Date(b + 'T00:00:00') - new Date(a + 'T00:00:00')) / 86400000) : -1;
-        if (beza < x[3] || !bah) { el.style.display = 'none'; return; }
-        var p1 = (beza + 1) > HAD_HARI_PENGURUS_BESAR ? 'Pengurus Besar' : (PPB_BAHAGIAN[bah] || 'Pengurus Besar');
-        el.style.display = 'block';
-        el.innerHTML = 'Aliran kelulusan: <b>' + escapeHtml(p1) + '</b> &rarr; Pegawai Pentadbir &rarr; Ketua Akauntan &rarr; PPB (Khidmat Pengurusan)';
-      });
-    }
-    ['h_bahagian', 'p_bahagian', 'p_tarikhPergi', 'p_tarikhBalik'].forEach(function (id) { $(id).addEventListener('change', paparAliran); });
+/* =========================================================
+   UTILITI
+   ========================================================= */
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const $ = (id) => document.getElementById(id);
+const IKON_ITEM = '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg>';
+function gambar(it) { return it.gambar ? '<img src="' + esc(it.gambar) + '" alt="" loading="lazy" onerror="this.replaceWith(document.createRange().createContextualFragment(IKON_ITEM))">' : IKON_ITEM; }
+function tarikh(d) {
+  if (!d) return '';
+  const t = new Date(d); if (isNaN(t)) return '';
+  return t.toLocaleDateString('ms-MY', { day: 'numeric', month: 'short', year: 'numeric' }) + ', ' +
+         t.toLocaleTimeString('ms-MY', { hour: 'numeric', minute: '2-digit' });
+}
+let toastT;
+function toast(m) { const t = $('toast'); t.textContent = m; t.style.display = 'block'; clearTimeout(toastT); toastT = setTimeout(() => t.style.display = 'none', 3500); }
+function bukaModal(html) { $('modal').innerHTML = html; $('lapis').classList.add('buka'); }
+function tutupModal() { $('lapis').classList.remove('buka'); }
+function itemById(id) { return KATALOG.item.find((i) => i.id === id); }
+function hadItem(it) { return Math.max(0, Math.min(it.tersedia, it.had || it.tersedia)); }
 
-    /** Skim PSH guna Kelayakan Akademik; skim lain guna Gred. Borang hotel papar kelayakan sewa. */
-    ['h', 'p'].forEach(function (px) {
-      var t = null;
-      function tukar() {
-        var psh = v(px + '_skim') === 'PSH', vu = v(px + '_skim') === 'VU', g = $(px + '_gred');
-        $(px + '_gredWrap').style.display = psh ? 'none' : '';
-        $(px + '_akadWrap').style.display = psh ? '' : 'none';
-        // VU: ruang Gred dikelabukan dan dikunci kepada 7 (VU7)
-        if (vu) { g.value = '7'; g.disabled = true; }
-        else if (g.disabled) { g.disabled = false; g.value = ''; }
-        if (px === 'p') {
-          // VU7 atau Gred 14 -> kelas Bisnes dikunci
-          var bisnes = vu || v('p_gred') === '14', k = $('p_kelas');
-          if (bisnes) { k.value = 'Bisnes'; k.disabled = true; }
-          else if (k.disabled) { k.disabled = false; k.value = 'Ekonomi'; }
-          $('p_kelasNota').style.display = bisnes ? '' : 'none';
-          return;
-        }
-        var el = $('h_kelayakan'), skim = v('h_skim'), gred = v('h_gred'), akad = v('h_akademik');
-        clearTimeout(t);
-        if (!skim || (psh ? !akad : (!vu && !gred))) { el.style.display = 'none'; return; }
-        t = setTimeout(async function () {
-          try {
-            var r = await api('semakKelayakan', { skim: skim, gred: gred, akademik: akad });
-            el.style.display = 'block';
-            if (!r.jumpa) { el.style.color = 'var(--coral)'; el.textContent = 'Gred ini tiada dalam jadual kelayakan. Admin akan menyemak.'; return; }
-            el.style.color = 'var(--gold-light)';
-            el.textContent = 'Kelayakan sewa hotel anda (' + r.label + '): ' + r.teks + (r.lojing ? ' \u00b7 elaun lojing RM' + r.lojing.toFixed(2) : '');
-          } catch (e) { el.style.display = 'none'; }
-        }, 450);
-      }
-      $(px + '_skim').addEventListener('change', tukar);
-      $(px + '_gred').addEventListener('change', tukar);
-      $(px + '_akademik').addEventListener('change', tukar);
-      window['tukarSkim_' + px] = tukar;
-    });
+/* =========================================================
+   NAVIGASI
+   ========================================================= */
+function pergi(v) {
+  ['kedai', 'troli', 'status'].forEach((x) => { $('v-' + x).hidden = x !== v; $('n-' + x).classList.toggle('on', x === v); });
+  if (v === 'troli') paparTroli();
+  if (v === 'status' && !$('carianStatus').value && PEMOHON && PEMOHON.telefon) { $('carianStatus').value = PEMOHON.telefon; semak(); }
+  window.scrollTo(0, 0);
+}
 
-    function err(px, msg) { var e = $(px + '_error'); e.textContent = msg; e.classList.add('show'); e.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
-    function semakPemohon(px) {
-      if (!v(px + '_nama')) return 'Sila isi Nama Pemohon.';
-      if (!v(px + '_bahagian')) return 'Sila pilih Bahagian.';
-      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v(px + '_emel'))) return 'Sila isi Emel yang sah.';
-      if (!v(px + '_skim')) return 'Sila pilih Skim.';
-      if (v(px + '_skim') === 'PSH' && !v(px + '_akademik')) return 'Sila pilih Kelayakan Akademik.';
-      if (v(px + '_skim') !== 'PSH' && v(px + '_skim') !== 'VU' && !v(px + '_gred')) return 'Sila pilih Gred.';
-      if (!v(px + '_tujuan')) return 'Sila isi Tujuan / Program.';
-      var bil = parseInt(v(px + '_bilOrang'), 10);
-      if (!bil || bil < 1 || bil > 200) return 'Sila isi Bilangan Orang (tidak termasuk PKA / pemandu).';
-      var salahPeserta = semakPeserta(px);
-      if (salahPeserta) return salahPeserta;
-      if (!v(px + '_peruntukan')) return 'Sila pilih Peruntukan (Pembangunan atau Dalaman).';
-      if (v(px + '_peruntukan') === 'Pembangunan' && !nilaiKod(px, 'projectCode')) return 'Sila pilih atau isi Project Code untuk peruntukan Pembangunan.';
-      if (!nilaiKod(px, 'votHead')) return 'Sila pilih atau isi Vot Head.';
-      var baki = v(px + '_bakiPeruntukan').replace(/^RM\s*/i, '').replace(/[,\s]/g, '');
-      if (!baki || isNaN(Number(baki)) || Number(baki) < 0) return 'Sila isi Baki Peruntukan (RM) dengan nombor, contoh 15000.00';
-      var f = $(px + '_lampiran').files[0];
-      if (f) {
-        if (!/\.(jpe?g|png|pdf|docx?)$/i.test(f.name)) return 'Lampiran mesti fail JPG, PNG, PDF atau Word (DOC/DOCX).';
-        if (f.size > 5 * 1024 * 1024) return 'Saiz lampiran melebihi 5 MB.';
-      }
-      return '';
-    }
-    function dataPemohon(px) {
-      return { nama: v(px + '_nama'), bahagian: v(px + '_bahagian'), unit: v(px + '_unit') || '-', emel: v(px + '_emel'),
-        noTelefon: v(px + '_noTelefon'), skim: v(px + '_skim'), gred: v(px + '_gred'), akademik: v(px + '_akademik'),
-        tujuan: v(px + '_tujuan'), bilOrang: v(px + '_bilOrang'), peruntukan: v(px + '_peruntukan'),
-        projectCode: nilaiKod(px, 'projectCode'), votHead: nilaiKod(px, 'votHead'), bakiPeruntukan: v(px + '_bakiPeruntukan'),
-        peserta: JSON.stringify(dataPeserta(px)) };
-    }
+/* =========================================================
+   KEDAI
+   ========================================================= */
+async function muatKatalog(senyap) {
+  if (!senyap) $('grid').innerHTML = '<div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div>';
+  try {
+    const j = await api('getKatalog');
+    KATALOG = j;
+    $('namaSistem').textContent = j.namaSistem || 'Mall Stok';
+    bersihTroli();
+    paparKedai();
+  } catch (e) {
+    $('grid').innerHTML = '<div class="kosong" style="grid-column:1/-1">Gagal memuatkan item.<br>' + esc(e.message) +
+      '<button class="btn btn-teal" onclick="muatKatalog()">Cuba lagi</button></div>';
+  }
+}
 
-    // ---------- Peserta lain (bilangan orang > 1): nama, skim, gred bagi setiap orang ----------
-    var HAD_PESERTA = 20; // nama dalam borang; lebih daripada ini, lampirkan senarai
-    function barisPeserta(px, i, lama) {
-      lama = lama || {};
-      var skimOpt = '<option value="">Skim</option>' + SKIM_LIST.map(function (s) { return '<option' + (lama.skim === s ? ' selected' : '') + '>' + s + '</option>'; }).join('');
-      var gredOpt = '<option value="">Gred</option>' + GRED_LIST.map(function (g) { return '<option' + (lama.gred === g ? ' selected' : '') + '>' + g + '</option>'; }).join('');
-      return '<div class="peserta-row" data-i="' + i + '">' +
-        '<div class="pn"><label>Nama peserta ' + i + '</label><input type="text" class="ps-nama" value="' + escapeHtml(lama.nama || '') + '" placeholder="Nama penuh"></div>' +
-        '<div><label>Skim</label><select class="ps-skim">' + skimOpt + '</select></div>' +
-        '<div><label>Gred</label><select class="ps-gred">' + gredOpt + '</select></div></div>';
-    }
-    function kunciGredPeserta(row) {
-      var s = row.querySelector('.ps-skim').value, g = row.querySelector('.ps-gred');
-      if (s === 'VU') { g.value = '7'; g.disabled = true; }            // VU7
-      else if (s === 'PSH') { g.value = ''; g.disabled = true; }       // PSH tiada gred
-      else if (g.disabled) { g.disabled = false; g.value = ''; }
-    }
-    function dataPeserta(px) {
-      return Array.prototype.map.call(document.querySelectorAll('#' + px + '_pesertaWrap .peserta-row'), function (r) {
-        return { nama: r.querySelector('.ps-nama').value.trim(), skim: r.querySelector('.ps-skim').value, gred: r.querySelector('.ps-gred').value };
-      });
-    }
-    function lukisPeserta(px) {
-      var wrap = $(px + '_pesertaWrap'), bil = parseInt(v(px + '_bilOrang'), 10) || 0;
-      var lama = dataPeserta(px), n = Math.min(Math.max(bil - 1, 0), HAD_PESERTA);
-      if (!n) { wrap.classList.remove('show'); wrap.innerHTML = ''; return; }
-      var h = '<div class="peserta-tajuk">Maklumat peserta lain (' + n + ' orang)</div>';
-      if (bil - 1 > HAD_PESERTA) h += '<p class="peserta-nota">Borang ini menerima ' + HAD_PESERTA + ' nama sahaja. Sila lampirkan senarai penuh peserta dalam ruangan Lampiran.</p>';
-      for (var i = 0; i < n; i++) h += barisPeserta(px, i + 2, lama[i]);
-      wrap.innerHTML = h; wrap.classList.add('show');
-      Array.prototype.forEach.call(wrap.querySelectorAll('.peserta-row'), function (row) {
-        kunciGredPeserta(row);
-        row.querySelector('.ps-skim').addEventListener('change', function () { kunciGredPeserta(row); });
-      });
-    }
-    function semakPeserta(px) {
-      var senarai = dataPeserta(px);
-      for (var i = 0; i < senarai.length; i++) {
-        var p = senarai[i], no = i + 2;
-        if (!p.nama) return 'Sila isi Nama peserta ' + no + '.';
-        if (!p.skim) return 'Sila pilih Skim peserta ' + no + '.';
-        if (p.skim !== 'VU' && p.skim !== 'PSH' && !p.gred) return 'Sila pilih Gred peserta ' + no + '.';
-      }
-      return '';
-    }
-    ['h', 'p'].forEach(function (px) { $(px + '_bilOrang').addEventListener('input', function () { lukisPeserta(px); }); });
+function paparKedai() {
+  const kats = ['Semua'].concat(KATALOG.kategori.map((k) => k.nama));
+  $('chips').innerHTML = kats.map((k, i) => '<button class="chip' + (k === katPilih ? ' on' : '') + '" onclick="pilihKat(' + i + ')">' + esc(k) + '</button>').join('');
+  const q = $('cari').value.trim().toLowerCase();
+  const senarai = KATALOG.item.filter((i) => (katPilih === 'Semua' || i.kategori === katPilih) && (!q || i.nama.toLowerCase().includes(q)));
+  $('tajukKat').textContent = katPilih === 'Semua' ? 'Semua item' : katPilih;
+  $('kiraItem').textContent = senarai.length + ' item';
+  if (!senarai.length) { $('grid').innerHTML = '<div class="kosong" style="grid-column:1/-1">Tiada item dijumpai.</div>'; kemasBubble(); return; }
+  $('grid').innerHTML = senarai.map((it) => {
+    const label = { ADA: 'Ada stok', RENDAH: 'Hampir habis', HABIS: 'Habis Stok' }[it.lencana];
+    const q = TROLI[it.id] || 0;
+    let aksi;
+    if (it.lencana === 'HABIS') aksi = '<button class="btn btn-mati" disabled>Habis Stok</button>';
+    else if (q > 0) aksi = '<div class="stepper"><button onclick="ubahQ(\'' + it.id + '\',-1)" aria-label="Kurang">−</button><span>' + q + '</span><button class="plus" onclick="ubahQ(\'' + it.id + '\',1)" aria-label="Tambah">+</button></div>';
+    else aksi = '<button class="btn btn-oren" onclick="ubahQ(\'' + it.id + '\',1)">+ Troli</button>';
+    return '<div class="card' + (it.lencana === 'HABIS' ? ' habis' : '') + '">' +
+      '<div class="thumb">' + gambar(it) + '</div>' +
+      '<span class="badge b-' + it.lencana + '">' + label + '</span>' +
+      '<div><div class="nama">' + esc(it.nama) + '</div><div class="baki">Baki: <b>' + it.tersedia + '</b> ' + esc(it.unit) + '</div></div>' +
+      aksi + '</div>';
+  }).join('');
+  kemasBubble();
+}
+function pilihKat(i) { katPilih = i === 0 ? 'Semua' : KATALOG.kategori[i - 1].nama; paparKedai(); }
 
-    /** Baca fail sebagai base64 (tanpa awalan data:...). */
-    function bacaFail(f) {
-      return new Promise(function (ok, gagal) {
-        var r = new FileReader();
-        r.onload = function () { ok(String(r.result).split(',')[1] || ''); };
-        r.onerror = function () { gagal(new Error('Fail tidak dapat dibaca.')); };
-        r.readAsDataURL(f);
-      });
-    }
-    /** POST JSON sebagai text/plain (tanpa semakan CORS) untuk data besar seperti lampiran. */
-    async function apiPost(action, data) {
-      if (API_URL.indexOf('GANTI') === 0) throw new Error('API_URL belum ditetapkan. Sila kemas kini bahagian KONFIGURASI.');
-      const res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(Object.assign({ action: action }, data)) });
-      const json = await res.json();
-      if (!json.success) throw new Error(json.error || 'Ralat tidak diketahui');
-      return json.data;
-    }
-    async function hantar(btn, action, data, px) {
-      btn.disabled = true; btn.textContent = 'Menghantar...';
-      try {
-        var f = $(px + '_lampiran').files[0];
-        if (f) { btn.textContent = 'Memuat naik lampiran...'; data.lampiranNama = f.name; data.lampiranData = await bacaFail(f); }
-        var res = await (f ? apiPost : api)(action, data);
-        Array.prototype.forEach.call(document.querySelectorAll('#page-' + (px === 'h' ? 'hotel' : 'flight') + ' input, #page-' + (px === 'h' ? 'hotel' : 'flight') + ' textarea'), function (el) { el.value = ''; });
-        Array.prototype.forEach.call(document.querySelectorAll('#page-' + (px === 'h' ? 'hotel' : 'flight') + ' select'), function (el) { el.selectedIndex = 0; });
-        populateUnitSelect($(px + '_unit'), '');
-        window['tukarSkim_' + px]();
-        $(px + '_kodWrap').style.display = 'none';
-        $(px + '_bakiWrap').style.display = 'none';
-        $(px + '_aliran').style.display = 'none';
-        lukisPeserta(px);
-        kemasKod(px);
-        if (px === 'h') isiDaerah();
-        $('doneRef').textContent = res.id;
-        if (/Lampiran gagal/.test(res.message || '')) showToast(res.message, true);
-        $('donePrint').href = 'print.html?id=' + encodeURIComponent(res.id);
-        $('doneModal').classList.add('open');
-        showPage('utama');
-      } catch (e) {
-        err(px, 'Ralat: ' + e.message);
-      }
-      btn.disabled = false; btn.textContent = 'Hantar Permohonan';
-    }
+function ubahQ(id, d) {
+  const it = itemById(id); if (!it) return;
+  const max = hadItem(it);
+  const baru = Math.max(0, Math.min(max, (TROLI[id] || 0) + d));
+  if (d > 0 && baru === (TROLI[id] || 0)) toast('Had maksimum ' + max + ' ' + it.unit + ' untuk item ini.');
+  if (baru === 0) delete TROLI[id]; else TROLI[id] = baru;
+  simpanTulis('ms_troli', TROLI);
+  if (!$('v-troli').hidden) paparTroli(); else paparKedai();
+}
 
-    $('h_submitBtn').addEventListener('click', function () {
-      $('h_error').classList.remove('show');
-      var m = semakPemohon('h');
-      if (!m && !nilaiDaerah()) m = 'Sila pilih atau nyatakan Daerah / Destinasi.';
-      if (!m && !nilaiHotel()) m = 'Sila pilih atau nyatakan Nama Hotel.';
-      if (!m && (!v('h_tarikhMasuk') || !v('h_tarikhKeluar'))) m = 'Sila pilih Tarikh Masuk dan Tarikh Keluar.';
-      if (!m && v('h_tarikhKeluar') <= v('h_tarikhMasuk')) m = 'Tarikh Keluar mesti selepas Tarikh Masuk.';
-      if (m) return err('h', m);
-      var d = dataPemohon('h');
-      d.daerah = nilaiDaerah(); d.namaHotel = nilaiHotel();
-      d.tarikhMasuk = v('h_tarikhMasuk'); d.tarikhKeluar = v('h_tarikhKeluar');
-      hantar(this, 'submitHotel', d, 'h');
-    });
+function bersihTroli() {
+  // Selaraskan troli dengan stok terkini
+  let berubah = false;
+  Object.keys(TROLI).forEach((id) => {
+    const it = itemById(id);
+    const max = it ? hadItem(it) : 0;
+    if (!max) { delete TROLI[id]; berubah = true; }
+    else if (TROLI[id] > max) { TROLI[id] = max; berubah = true; }
+  });
+  if (berubah) { simpanTulis('ms_troli', TROLI); toast('Troli dikemas kini mengikut stok terkini.'); }
+}
 
-    $('p_submitBtn').addEventListener('click', function () {
-      $('p_error').classList.remove('show');
-      var m = semakPemohon('p');
-      if (!m && !v('p_dari')) m = 'Sila isi tempat berlepas (Dari).';
-      if (!m && !v('p_destinasi')) m = 'Sila isi Destinasi.';
-      if (!m && (!v('p_tarikhPergi') || !v('p_masaPergi'))) m = 'Sila isi Tarikh dan Masa Bertolak (Pergi).';
-      if (!m && (!v('p_tarikhBalik') || !v('p_masaBalik'))) m = 'Sila isi Tarikh dan Masa Bertolak (Balik).';
-      if (!m && v('p_tarikhBalik') < v('p_tarikhPergi')) m = 'Tarikh Balik tidak boleh sebelum Tarikh Pergi.';
-      if (!m && v('p_tarikhBalik') === v('p_tarikhPergi') && v('p_masaBalik') <= v('p_masaPergi')) m = 'Untuk perjalanan sehari, masa balik mesti selepas masa pergi.';
-      if (m) return err('p', m);
-      var d = dataPemohon('p');
-      d.dari = v('p_dari'); d.destinasi = v('p_destinasi');
-      // No. penerbangan & syarikat diisi oleh Unit Pentadbiran semasa tempahan tiket.
-      d.tarikhPergi = v('p_tarikhPergi'); d.masaPergi = v('p_masaPergi');
-      d.tarikhBalik = v('p_tarikhBalik'); d.masaBalik = v('p_masaBalik');
-      d.kelas = v('p_kelas');
-      hantar(this, 'submitPenerbangan', d, 'p');
-    });
+function kemasBubble() {
+  const n = Object.values(TROLI).reduce((a, b) => a + b, 0);
+  ['bubbleAtas', 'bubbleBawah'].forEach((b) => { $(b).hidden = n === 0; $(b).textContent = n; });
+}
 
-    // ---------- Project Code & Vot Head: dropdown dari tab Senarai_ProjectCode / Senarai_VotHead ----------
-    // Ditapis ikut Peruntukan + Bahagian (+ Unit jika diisi). Tiada padanan / tab tiada -> kotak taip biasa.
-    var SENARAI_PERUNTUKAN = { projectCode: [], votHead: [] }, LAIN_K = '__LAIN__';
-    function normal(s) { return String(s || '').toUpperCase().replace(/^BAHAGIAN\s+/, '').replace(/\s+/g, ' ').trim(); }
-    // Lajur 'Jenis' (pilihan) dalam tab senarai: Hotel / Penerbangan. Kosong = untuk kedua-duanya.
-    function padanKod(senarai, px) {
-      var per = normal(v(px + '_peruntukan')), bah = normal(v(px + '_bahagian')), unit = normal(v(px + '_unit'));
-      var jenis = px === 'h' ? 'HOTEL' : 'PENERBANGAN';
-      return senarai.filter(function (x) {
-        return normal(x.peruntukan) === per && (!x.bahagian || normal(x.bahagian) === bah) && (!x.unit || normal(x.unit) === unit) &&
-          (!x.jenis || normal(x.jenis) === jenis);
-      });
-    }
-    function isiKod(px, jenis) {
-      var sel = $(px + '_' + jenis + 'Pilih'), inp = $(px + '_' + jenis);
-      var list = padanKod(SENARAI_PERUNTUKAN[jenis], px), lama = sel.value;
-      if (!list.length) { sel.style.display = 'none'; sel.innerHTML = ''; inp.style.display = ''; inp.placeholder = jenis === 'projectCode' ? 'Contoh: P12345' : 'Contoh: B21000'; return; }
-      sel.style.display = '';
-      sel.innerHTML = '<option value="">-- Pilih ' + (jenis === 'projectCode' ? 'Project Code' : 'Vot Head') + ' --</option>' +
-        list.map(function (x) { return '<option value="' + escapeHtml(x.kod) + '">' + escapeHtml(x.kod + (x.nama ? ' — ' + x.nama : '')) + '</option>'; }).join('') +
-        '<option value="' + LAIN_K + '">Lain-lain (nyatakan)</option>';
-      if (lama && Array.prototype.some.call(sel.options, function (o) { return o.value === lama; })) sel.value = lama;
-      else if (list.length === 1) sel.value = list[0].kod; // satu pilihan sahaja: terus dipilih
-      tukarKod(px, jenis);
-    }
-    function tukarKod(px, jenis) {
-      var sel = $(px + '_' + jenis + 'Pilih'), inp = $(px + '_' + jenis);
-      inp.style.display = sel.value === LAIN_K ? '' : 'none';
-      if (sel.value === LAIN_K) { inp.placeholder = 'Nyatakan ' + (jenis === 'projectCode' ? 'Project Code' : 'Vot Head'); inp.style.marginTop = '8px'; }
-    }
-    function nilaiKod(px, jenis) {
-      var sel = $(px + '_' + jenis + 'Pilih');
-      return (sel.style.display !== 'none' && sel.value !== LAIN_K ? sel.value : v(px + '_' + jenis)).toUpperCase();
-    }
-    function kemasKod(px) { isiKod(px, 'projectCode'); isiKod(px, 'votHead'); }
-    ['h', 'p'].forEach(function (px) {
-      ['projectCode', 'votHead'].forEach(function (j) { $(px + '_' + j + 'Pilih').addEventListener('change', function () { tukarKod(px, j); }); });
-      ['_peruntukan', '_bahagian', '_unit'].forEach(function (id) { $(px + id).addEventListener('change', function () { kemasKod(px); }); });
-    });
-    (async function () {
-      try { SENARAI_PERUNTUKAN = await api('getSenaraiPeruntukan'); } catch (e) { /* tab belum wujud: kotak taip */ }
-      kemasKod('h'); kemasKod('p');
-    })();
+/* =========================================================
+   TROLI & CHECKOUT
+   ========================================================= */
+function paparTroli() {
+  kemasBubble();
+  const ids = Object.keys(TROLI).filter(itemById);
+  if (!ids.length) {
+    $('troliIsi').innerHTML = '<div class="kosong">Troli anda kosong.<button class="btn btn-oren" onclick="pergi(\'kedai\')">Pergi ke Kedai</button></div>';
+    return;
+  }
+  const p = PEMOHON || {};
+  const su = KATALOG.senaraiUnit || { bahagian: [], unit: {} };
+  const baris = ids.map((id) => {
+    const it = itemById(id);
+    return '<div class="line"><div class="thumb">' + gambar(it) + '</div><div class="info"><span class="nama">' + esc(it.nama) + '</span>' +
+      '<span class="muted">Had: ' + hadItem(it) + ' ' + esc(it.unit) + ' · Baki ' + it.tersedia + '</span>' +
+      '<button class="buang" onclick="ubahQ(\'' + id + '\',-999)">Buang</button></div>' +
+      '<div class="stepper"><button onclick="ubahQ(\'' + id + '\',-1)" aria-label="Kurang">−</button><span>' + TROLI[id] + '</span><button class="plus" onclick="ubahQ(\'' + id + '\',1)" aria-label="Tambah">+</button></div></div>';
+  }).join('');
+  const jumlah = ids.reduce((a, id) => a + TROLI[id], 0);
+  $('troliIsi').innerHTML =
+    '<div class="box">' + baris + '</div>' +
+    '<form class="box" id="borang" onsubmit="hantar(event)" novalidate>' +
+      '<div><h2 style="margin:0;font-size:17px">Maklumat Pemohon</h2><span class="muted">Ruangan bertanda <span class="wajib">*</span> wajib diisi.</span></div>' +
+      '<label class="f">Nama penuh <span class="wajib">*</span><input name="nama" required autocomplete="name" value="' + esc(p.nama) + '"></label>' +
+      '<label class="f">Jawatan / Gred <span class="wajib">*</span><input name="jawatan" required value="' + esc(p.jawatan) + '"></label>' +
+      '<label class="f">Bahagian <span class="wajib">*</span><select name="bahagian" id="selBahagian" required onchange="isiUnit()"><option value="">Pilih bahagian</option>' +
+        su.bahagian.map((b) => '<option' + (b === p.bahagian ? ' selected' : '') + '>' + esc(b) + '</option>').join('') + '</select></label>' +
+      '<label class="f" id="wrapUnit">Unit <span class="wajib">*</span><select name="unit" id="selUnit"></select></label>' +
+      '<div class="dua"><label class="f">No. Telefon <span class="wajib">*</span><input name="telefon" type="tel" inputmode="tel" required value="' + esc(p.telefon) + '"></label>' +
+      '<label class="f">E-mel<input name="emel" type="email" inputmode="email" value="' + esc(p.emel) + '"></label></div>' +
+      '<label class="f">Catatan (pilihan)<textarea name="catatan" rows="3"></textarea></label>' +
+      '<label style="display:flex;align-items:center;gap:10px;font-size:13px;min-height:44px"><input type="checkbox" name="ingat" ' + 'checked' + ' style="width:20px;height:20px;accent-color:#0B4F5C">Ingat maklumat saya</label>' +
+      '<div style="display:flex;justify-content:space-between;font-size:14px"><span class="muted" style="font-size:14px">Jumlah</span><strong>' + ids.length + ' jenis · ' + jumlah + ' unit</strong></div>' +
+      '<button type="submit" class="btn btn-oren btn-blok" id="btnHantar">Hantar Permohonan</button>' +
+      '<span class="muted" style="text-align:center">Stok akan ditahan untuk anda sehingga permohonan diproses.</span>' +
+    '</form>';
+  isiUnit(p.unit);
+}
 
-    // ---------- Senarai hotel ikut destinasi (tab Senarai_Hotel dalam Google Sheet) ----------
-    var LAIN = '__LAIN__', SENARAI_HOTEL = [];
-    function nilaiDaerah() { var d = $('h_daerahPilih').value; return d === LAIN ? v('h_daerah') : d; }
-    function nilaiHotel() { var h = $('h_hotelPilih').value; return h === LAIN ? v('h_namaHotel') : h; }
-    function isiDaerah() {
-      var senarai = [];
-      SENARAI_HOTEL.forEach(function (x) { if (senarai.indexOf(x.daerah) < 0) senarai.push(x.daerah); });
-      $('h_daerahPilih').innerHTML = '<option value="">-- Pilih Destinasi --</option>' +
-        senarai.map(function (d) { return '<option value="' + escapeHtml(d) + '">' + escapeHtml(d) + '</option>'; }).join('') +
-        '<option value="' + LAIN + '">Lain-lain (nyatakan)</option>';
-      tukarDaerah();
-    }
-    function tukarDaerah() {
-      var d = $('h_daerahPilih').value, sel = $('h_hotelPilih');
-      $('h_daerahLainWrap').style.display = d === LAIN ? '' : 'none';
-      if (!d) {
-        sel.innerHTML = '<option value="">-- Pilih destinasi dahulu --</option>'; sel.disabled = true;
-      } else if (d === LAIN) {
-        sel.innerHTML = '<option value="' + LAIN + '">Lain-lain (nyatakan)</option>'; sel.disabled = true;
-      } else {
-        sel.disabled = false;
-        sel.innerHTML = '<option value="">-- Pilih Hotel --</option>' +
-          SENARAI_HOTEL.filter(function (x) { return x.daerah === d; })
-            .map(function (x) { return '<option value="' + escapeHtml(x.hotel) + '">' + escapeHtml(x.hotel) + '</option>'; }).join('') +
-          '<option value="' + LAIN + '">Lain-lain (nyatakan)</option>';
-      }
-      tukarHotel();
-    }
-    function tukarHotel() { $('h_hotelLainWrap').style.display = $('h_hotelPilih').value === LAIN ? '' : 'none'; }
-    $('h_daerahPilih').addEventListener('change', tukarDaerah);
-    $('h_hotelPilih').addEventListener('change', tukarHotel);
-    // Sandaran: digunakan jika senarai dari Google Sheet gagal dimuat (cth. Code.gs belum di-deploy).
-    // Senarai utama tetap tab Senarai_Hotel dalam Sheet.
-    var SENARAI_HOTEL_SANDARAN = [
-      { daerah: "TAWAU", hotel: "LA HOTEL", alamat: '' },
-      { daerah: "TAWAU", hotel: "BORNEO ROYALE HOTEL", alamat: '' },
-      { daerah: "TAWAU", hotel: "HERITAGE HOTEL", alamat: '' },
-      { daerah: "TAWAU", hotel: "KING PARK HOTEL", alamat: '' },
-      { daerah: "SEMPORNA", hotel: "SEAFEST HOTEL", alamat: '' },
-      { daerah: "LAHAD DATU", hotel: "DE LEON HOTEL", alamat: '' },
-      { daerah: "LAHAD DATU", hotel: "MY INN HOTEL", alamat: '' },
-      { daerah: "SANDAKAN", hotel: "EULOPURA HOTEL", alamat: '' },
-      { daerah: "SANDAKAN", hotel: "SABAH HOTEL", alamat: '' },
-      { daerah: "KUDAT", hotel: "RIA HOTEL", alamat: '' },
-      { daerah: "KOTA MARUDU", hotel: "MARUDU INN", alamat: '' },
-      { daerah: "KOTA MARUDU", hotel: "RAJAWALI HOMES", alamat: '' },
-      { daerah: "KUNDASANG", hotel: "PERKASA HOTEL KUNDASANG", alamat: '' },
-      { daerah: "KOTA KINABALU", hotel: "PROMENADE HOTEL", alamat: '' },
-      { daerah: "KOTA KINABALU", hotel: "GOLDEN HOTEL", alamat: '' },
-      { daerah: "KOTA KINABALU", hotel: "HOLIDAY INN EXPRESS HOTEL", alamat: '' },
-      { daerah: "KOTA KINABALU", hotel: "SEVEN SURIA HOTEL", alamat: '' },
-      { daerah: "KOTA KINABALU", hotel: "SABAH ORIENTAL HOTEL", alamat: '' },
-      { daerah: "KOTA KINABALU", hotel: "THE DAILY HOTEL", alamat: '' },
-      { daerah: "SIPITANG", hotel: "MOTEL AND REST HOUSE KAKA SIPITANG", alamat: '' },
-      { daerah: "BEAUFORT", hotel: "THE GEM HOTEL", alamat: '' },
-      { daerah: "BEAUFORT", hotel: "RIVERPARK HOTEL", alamat: '' },
-      { daerah: "KENINGAU", hotel: "JUTA HOTEL", alamat: '' },
-      { daerah: "KENINGAU", hotel: "PERKASA HOTEL KENINGAU", alamat: '' },
-      { daerah: "TENOM", hotel: "PERKASA HOTEL TENOM", alamat: '' },
-      { daerah: "KUALA LUMPUR", hotel: "CAPITOL HOTEL BUKIT BINTANG", alamat: '' },
-      { daerah: "KUALA LUMPUR", hotel: "FEDERAL HOTEL BUKIT BINTANG", alamat: '' },
-      { daerah: "KUALA LUMPUR", hotel: "ZENITH HOTEL PUTRAJAYA", alamat: '' }
-    ];
-    (async function () {
-      try {
-        SENARAI_HOTEL = await api('getSenaraiHotel');
-        if (!SENARAI_HOTEL || !SENARAI_HOTEL.length) throw new Error('Senarai kosong');
-      } catch (e) {
-        console.warn('Senarai_Hotel gagal dimuat, guna senarai sandaran: ' + e.message);
-        $('h_daerahPilih').setAttribute('data-ralat', e.message); // untuk semakan
-        SENARAI_HOTEL = SENARAI_HOTEL_SANDARAN;
-      }
-      isiDaerah();
-    })();
+function isiUnit(pilih) {
+  const b = $('selBahagian').value;
+  const units = (KATALOG.senaraiUnit.unit || {})[b] || [];
+  const sel = $('selUnit');
+  if (!b) { sel.innerHTML = '<option value="">Pilih bahagian dahulu</option>'; sel.disabled = true; $('wrapUnit').hidden = false; return; }
+  if (!units.length) { sel.innerHTML = '<option value="">(Tiada unit)</option>'; sel.disabled = true; $('wrapUnit').hidden = true; return; }
+  $('wrapUnit').hidden = false; sel.disabled = false;
+  sel.innerHTML = '<option value="">Pilih unit</option>' + units.map((u) => '<option' + (u === pilih ? ' selected' : '') + '>' + esc(u) + '</option>').join('');
+}
 
-    // ---------- Semak status ----------
-    (function () {
-      var sel = $('s_bahagian');
-      sel.innerHTML = '<option value="">-- Semua Bahagian --</option>' +
-        BAHAGIAN_OPTIONS.map(function (b) { return '<option value="' + escapeHtml(b) + '">' + escapeHtml(b) + '</option>'; }).join('');
-      populateUnitSelect($('s_unit'), '');
-      sel.addEventListener('change', function () { populateUnitSelect($('s_unit'), this.value); });
-    })();
-    function ringkasPermohonan(b) {
-      return b.jenis === 'Hotel'
-        ? (b.namaHotel || '') + ', ' + (b.daerah || '') + ' \u00b7 ' + b.tarikhMasuk + ' \u2192 ' + b.tarikhKeluar
-        : (b.dari || '') + ' \u2192 ' + (b.destinasi || '') + ' \u00b7 ' + b.tarikhPergi;
-    }
-    function kadStatus(b) {
-          var rows = butiranPermohonan(b).concat([
-            ['Peringkat semasa', b.peringkat ? b.peringkat + ' / ' + b.jumlahPeringkat + ' · menunggu ' + b.pelulusSemasa : ''],
-            ['Kelayakan sewa hotel', b.jenis === 'Hotel' ? b.hadKelayakan : ''], ['Catatan', b.catatanAdmin], ['Tarikh keputusan', b.tarikhKeputusan]
-          ]);
-          (b.kelulusan || []).forEach(function (k) {
-            rows.push(['Peringkat ' + k.peringkat + ': ' + k.jawatan,
-              k.keputusan ? k.keputusan + ' (' + k.tarikh + ')' + (k.catatan ? ' — ' + k.catatan : '') : (b.peringkat === k.peringkat ? 'Sedang disemak' : 'Belum')]);
-          });
-          var t = b.tempahan || {};
-          if (b.jenis !== 'Hotel') {
-            if (t.status === 'Ditempah') rows.push(['Tiket ditempah', [t.syarikat, t.penerbangan].filter(Boolean).join(' · ')], ['No. pengesahan / PNR', t.noPengesahan], ['Catatan tempahan', t.catatan]);
-            else if (t.status) rows.push(['Tiket penerbangan', 'Sedang ditempah oleh Unit Pentadbiran']);
-          } else if (t.status === 'Ditempah') {
-            rows.push(['Hotel ditempah', t.hotel], ['No. pengesahan', t.noPengesahan], ['Jenis bilik', t.jenisBilik],
-              ['Kadar 1 malam', t.kadar !== '' && t.kadar != null ? 'RM' + Number(t.kadar).toFixed(2) : ''], ['Catatan tempahan', t.catatan]);
-          } else if (t.status) {
-            rows.push(['Tempahan hotel', 'Sedang ditempah oleh Unit Pentadbiran']);
-          }
-          return '<div class="card status-card"><div class="status-top"><div>' +
-            '<div class="t">' + escapeHtml(b.jenis) + ' &middot; ' + escapeHtml(b.id) + '</div>' +
-            '<div class="s">' + escapeHtml(b.nama) + ' &middot; ' + escapeHtml(b.bahagian) + (b.unit && b.unit !== '-' ? ' / ' + escapeHtml(b.unit) : '') + '</div>' +
-            '<div class="s">' + escapeHtml(ringkasPermohonan(b)) + '</div>' +
-            (b.peringkat ? '<div class="s" style="color:var(--gold);font-weight:600;">Peringkat ' + b.peringkat + '/' + b.jumlahPeringkat + ' &middot; menunggu ' + escapeHtml(b.pelulusSemasa) + '</div>' : '') +
-            (b.tempahan && b.tempahan.status ? '<div class="s" style="color:' + (b.tempahan.status === 'Ditempah' ? 'var(--ok)' : 'var(--gold)') + ';font-weight:600;">' +
-              (b.tempahan.status === 'Ditempah' ? (b.jenis === 'Hotel' ? 'Hotel telah ditempah: ' + escapeHtml(b.tempahan.hotel) : 'Tiket telah ditempah' + (b.tempahan.noPengesahan ? ': ' + escapeHtml(b.tempahan.noPengesahan) : ''))
-                : 'Diluluskan &middot; Unit Pentadbiran sedang membuat tempahan') + '</div>' : '') +
-            '</div><span class="badge badge-' + escapeHtml(b.status) + '">' + escapeHtml(b.status) + '</span></div>' +
-            '<details class="s-butiran"><summary>Lihat butiran</summary>' + rowsHtml(rows) + '</details></div>';
-    }
-    async function cariStatus() {
-      $('s_error').classList.remove('show');
-      var q = { id: v('s_id').toUpperCase(), nama: v('s_nama'), bahagian: v('s_bahagian'), unit: v('s_unit') };
-      if (!q.id && !q.nama && !q.bahagian && !q.unit) return err('s', 'Sila isi sekurang-kurangnya satu: No. Rujukan, Nama, Bahagian atau Unit.');
-      if (q.nama && q.nama.length < 3) return err('s', 'Sila taip sekurang-kurangnya 3 huruf nama.');
-      var btn = $('s_btn'); btn.disabled = true; btn.textContent = 'Mencari...';
-      $('s_hasil').innerHTML = '';
-      try {
-        var r = await api('cariPermohonan', q);
-        if (!r.jumlah) {
-          $('s_hasil').innerHTML = '<div class="empty-state" style="margin-top:16px;">Tiada permohonan dijumpai. Cuba semak ejaan atau kurangkan maklumat carian.</div>';
-        } else {
-          $('s_hasil').innerHTML = '<div style="font-size:12.5px;color:var(--ink-dim);margin:16px 0 0;">' + r.jumlah + ' permohonan dijumpai' +
-            (r.jumlah > r.hasil.length ? ' (memaparkan ' + r.hasil.length + ' terbaru; tambah maklumat untuk carian lebih tepat)' : '') + '</div>' +
-            r.hasil.map(kadStatus).join('');
-        }
-      } catch (e) { err('s', 'Ralat: ' + e.message); }
-      btn.disabled = false; btn.textContent = 'Cari';
-    }
-    $('s_btn').addEventListener('click', cariStatus);
-    ['s_id', 's_nama'].forEach(function (id) { $(id).addEventListener('keydown', function (e) { if (e.key === 'Enter') cariStatus(); }); });
-    $('s_reset').addEventListener('click', function () {
-      $('s_id').value = ''; $('s_nama').value = ''; $('s_bahagian').value = ''; populateUnitSelect($('s_unit'), '');
-      $('s_hasil').innerHTML = ''; $('s_error').classList.remove('show');
-    });
+async function hantar(e) {
+  e.preventDefault();
+  const f = new FormData($('borang'));
+  const p = {
+    nama: (f.get('nama') || '').trim(), jawatan: (f.get('jawatan') || '').trim(),
+    bahagian: f.get('bahagian') || '', unit: f.get('unit') || '',
+    telefon: (f.get('telefon') || '').trim(), emel: (f.get('emel') || '').trim(), catatan: (f.get('catatan') || '').trim()
+  };
+  const units = (KATALOG.senaraiUnit.unit || {})[p.bahagian] || [];
+  const kurang = [];
+  if (!p.nama) kurang.push('Nama'); if (!p.jawatan) kurang.push('Jawatan/Gred');
+  if (!p.bahagian) kurang.push('Bahagian'); if (units.length && !p.unit) kurang.push('Unit');
+  if (p.telefon.replace(/\D/g, '').length < 9) kurang.push('No. Telefon yang sah');
+  if (p.emel && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(p.emel)) kurang.push('E-mel yang sah');
+  if (kurang.length) { toast('Sila isi: ' + kurang.join(', ')); return; }
 
-    $('doneClose').addEventListener('click', function () { $('doneModal').classList.remove('open'); });
-    $('doneModal').addEventListener('click', function (e) { if (e.target === this) this.classList.remove('open'); });
+  const btn = $('btnHantar'); btn.disabled = true; btn.textContent = 'Menghantar…';
+  try {
+    const item = Object.keys(TROLI).map((id) => ({ id: id, kuantiti: TROLI[id] }));
+    const j = await api('hantarPermohonan', { pemohon: p, item: item });
+    if (f.get('ingat')) { PEMOHON = { nama: p.nama, jawatan: p.jawatan, bahagian: p.bahagian, unit: p.unit, telefon: p.telefon, emel: p.emel }; simpanTulis('ms_pemohon', PEMOHON); }
+    else { PEMOHON = null; simpanTulis('ms_pemohon', null); }
+    TROLI = {}; simpanTulis('ms_troli', TROLI);
+    muatKatalog(true);
+    bukaModal('<h3>Permohonan berjaya dihantar</h3>' +
+      '<p style="margin:0">No. permohonan anda:</p><strong style="font-size:22px;color:var(--teal)">' + esc(j.noPermohonan) + '</strong>' +
+      '<p class="muted" style="margin:0">Anda akan dimaklumkan apabila item sedia untuk diambil.</p>' +
+      '<div class="aksi"><button class="btn btn-garis" onclick="tutupModal();pergi(\'kedai\')">Ke Kedai</button>' +
+      '<button class="btn btn-teal" onclick="tutupModal();$(\'carianStatus\').value=\'' + esc(j.noPermohonan) + '\';pergi(\'status\');semak()">Lihat Status</button></div>');
+  } catch (err) {
+    toast(err.message);
+    btn.disabled = false; btn.textContent = 'Hantar Permohonan';
+    muatKatalog(true);
+  }
+}
 
-    loadKelayakan();
-  </script>
+/* =========================================================
+   PERMOHONAN SAYA
+   ========================================================= */
+const LANGKAH = ['Dihantar', 'Sedang Disediakan', 'Sedia Diambil', 'Selesai'];
+
+async function semak() {
+  const q = $('carianStatus').value.trim();
+  if (q.length < 3) { toast('Masukkan sekurang-kurangnya 3 aksara.'); return; }
+  $('hasilStatus').innerHTML = '<div class="muat"><div class="spin"></div></div>';
+  try {
+    const j = await api('semakPermohonan', { carian: q });
+    if (!j.permohonan.length) { $('hasilStatus').innerHTML = '<div class="kosong">Tiada permohonan dijumpai untuk “' + esc(q) + '”.</div>'; return; }
+    $('hasilStatus').innerHTML = '<p class="muted" style="margin:0 20px 10px">' + j.permohonan.length + ' permohonan dijumpai' + (j.permohonan.length >= 30 ? ' (30 terkini dipaparkan)' : '') + '</p>' +
+      j.permohonan.map(kadPermohonan).join('');
+  } catch (e) {
+    $('hasilStatus').innerHTML = '<div class="kosong">' + esc(e.message) + '</div>';
+  }
+}
+
+function kadPermohonan(p) {
+  const kelas = 's-' + p.status.split(' ')[0];
+  let tl = '';
+  if (p.status === 'Ditolak' || p.status === 'Dibatalkan') {
+    tl = '<div class="nota m">Permohonan ' + p.status.toLowerCase() + '.' + (p.catatanAdmin ? '<br>Sebab: ' + esc(p.catatanAdmin) : '') + '</div>';
+  } else {
+    const idx = LANGKAH.indexOf(p.status);
+    const masa = [tarikh(p.tarikhMohon), '', tarikh(p.tarikhSedia), tarikh(p.tarikhTerima)];
+    const nota = ['', 'Pengurus stor sedang menyediakan item', '', 'Selepas anda sahkan terima'];
+    tl = '<ol class="tl">' + LANGKAH.map((s, i) => {
+      const k = i < idx ? 'done' : i === idx ? (s === 'Selesai' ? 'done' : 'now') : 'todo';
+      return '<li class="' + k + '"><div class="tl-dot"><i>' + (k === 'todo' ? '' : '✓') + '</i><b></b></div>' +
+        '<div class="tl-txt"><strong>' + s + '</strong><span class="muted">' + esc(masa[i] || (k === 'todo' ? nota[i] : '')) + '</span></div></li>';
+    }).join('') + '</ol>';
+  }
+  const adaLulus = p.item.some((i) => i.lulus !== null);
+  const kurang = p.item.filter((i) => i.lulus !== null && i.lulus < i.mohon);
+  const item = '<div class="itab h"><span>Item</span><span>Dimohon</span><span>' + (adaLulus ? 'Diluluskan' : '') + '</span></div>' +
+    p.item.map((i) => '<div class="itab"><span style="font-weight:600">' + esc(i.nama) + '</span><span>' + i.mohon + ' ' + esc(i.unit) + '</span><span style="font-weight:700;color:' +
+      (i.lulus !== null && i.lulus < i.mohon ? 'var(--kuning)' : 'var(--hijau)') + '">' + (i.lulus === null ? '' : i.lulus + ' ' + esc(i.unit)) + '</span></div>').join('');
+  let aksi = '';
+  if (p.status === 'Sedia Diambil') {
+    aksi = '<div class="ambil"><span style="font-size:14px;line-height:1.5">Item anda sudah siap. Sila ambil di <strong>' + esc(KATALOG.lokasiStor || 'stor') + '</strong>, kemudian tekan butang di bawah.</span>' +
+      '<button class="btn btn-blok" onclick="tanyaTelefon(\'terima\',\'' + p.no + '\')">Sudah Terima</button></div>';
+  } else if (p.status === 'Dihantar') {
+    aksi = '<button class="btn btn-garis" style="color:#991B1B;border-color:#991B1B" onclick="tanyaTelefon(\'batal\',\'' + p.no + '\')">Batal Permohonan</button>';
+  }
+  return '<div class="box">' +
+    '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px"><div style="display:flex;flex-direction:column;gap:2px">' +
+      '<span class="muted">No. Permohonan</span><strong style="font-size:17px">' + esc(p.no) + '</strong>' +
+      '<span style="font-size:13px;font-weight:600">' + esc(p.nama) + '</span>' +
+      '<span class="muted">' + esc(p.bahagian) + (p.unit ? ' · ' + esc(p.unit) : '') + '</span>' +
+      '<span class="muted">Dihantar ' + esc(tarikh(p.tarikhMohon)) + '</span></div>' +
+      '<span class="st-pill ' + kelas + '">' + esc(p.status) + '</span></div>' +
+    tl +
+    '<div style="border-top:1px solid var(--garis);padding-top:14px;display:flex;flex-direction:column;gap:10px"><h2 style="margin:0;font-size:15px">Item</h2>' + item +
+    (p.catatanAdmin && p.status !== 'Ditolak' ? '<div class="nota k">' + esc(p.catatanAdmin) + '</div>' : (kurang.length ? '<div class="nota k">Sebahagian item diluluskan kurang kerana stok terhad.</div>' : '')) +
+    '</div>' + aksi + '</div>';
+}
+
+/* Pengesahan no. telefon (tanpa prompt() – selamat untuk WebView Android) */
+function tanyaTelefon(jenis, no) {
+  const tel = (PEMOHON && PEMOHON.telefon) || '';
+  const tajuk = jenis === 'terima' ? 'Sahkan terima item' : 'Batal permohonan?';
+  const ket = jenis === 'terima' ? 'Pastikan anda sudah mengambil semua item untuk ' + no + '.' : 'Stok yang ditahan untuk ' + no + ' akan dilepaskan.';
+  bukaModal('<h3>' + tajuk + '</h3><p class="muted" style="margin:0;font-size:14px">' + esc(ket) + '</p>' +
+    '<label class="f">No. telefon pemohon (untuk pengesahan)<input id="telSah" type="tel" inputmode="tel" value="' + esc(tel) + '"></label>' +
+    '<div class="aksi"><button class="btn btn-garis" onclick="tutupModal()">Kembali</button>' +
+    '<button class="btn ' + (jenis === 'terima' ? 'btn-teal' : 'btn-oren') + '" id="btnSah" onclick="sahkan(\'' + jenis + '\',\'' + no + '\')">' + (jenis === 'terima' ? 'Sudah Terima' : 'Ya, Batal') + '</button></div>');
+}
+
+async function sahkan(jenis, no) {
+  const btn = $('btnSah'); btn.disabled = true;
+  try {
+    const j = await api(jenis === 'terima' ? 'sahkanTerima' : 'batalPermohonan', { noPermohonan: no, telefon: $('telSah').value });
+    tutupModal(); toast(j.mesej);
+    if (jenis === 'batal') muatKatalog(true);
+    semak();
+  } catch (e) { toast(e.message); btn.disabled = false; }
+}
+
+/* =========================================================
+   MULA
+   ========================================================= */
+muatKatalog();
+document.addEventListener('visibilitychange', () => { if (!document.hidden) muatKatalog(true); });
+</script>
 </body>
 </html>
